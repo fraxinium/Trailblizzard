@@ -1,0 +1,40 @@
+# Data, caches, checkpoints, and large artifacts (keep laptop < 5 GB)
+data/
+runs/
+outputs/
+*.zarr/
+*.zarr.zip
+*.tar
+*.tar.gz
+*.hdf5
+*.h5
+*.nc
+*.tif
+*.tiff
+*.parquet
+*.pt
+*.pth
+*.npz
+*.done
+
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials & local secrets (NEVER commit)
+.env
+.netrc
+*.key
+*.pem
+credentials*
+secrets*
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+# Lightweight local dev & test dependencies (keep laptop < 5 GB; no torch/raw archives required)
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+pytest>=7.4
+requests>=2.31

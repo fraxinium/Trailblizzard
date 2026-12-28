@@ -1,0 +1,45 @@
+# Preregistration: Trailblizzard — Recovery Glacier Discovery Pipeline (v3 Hybrid)
+
+**Status:** Draft — freeze before inspecting test-split results  
+**Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
+**Target region:** Recovery Glacier, East Antarctica (fallback: David Glacier)  
+**CRS:** EPSG:3031 (Antarctic Polar Stereographic)  
+**Active brief:** `v3_hybrid` (governs execution/storage/reproducibility alongside `v2` science/gates)
+
+---
+
+## 1. Hypotheses (Frozen Prior to Test Inspection)
+
+- **H1 (Active Lakes vs. Radar Bed):** Beds inside ICESat-2 / CryoSat-2 active-lake outlines do not differ from matched surrounding beds in attenuation-corrected relative reflectivity and abruptness.  
+  - *Note:* Both rejecting H1 and tightly bounding the maximum detectable patchy water body (given Diez et al., 2019) are valid, publishable outcomes.
+  - *Buffer sensitivity:* Evaluate with `0 km`, `2 km`, and `5 km` outline buffers.
+  - *Epoch separation:* Analyze **ICESat-era (2003–2009)** and **ICESat-2-era (2018+)** lakes separately; never treat a post-2018 active lake as contemporaneous ground truth for 2011–2014 radar.
+- **H2 (Off-Bed / Basal Accretion Packages):** Off-bed reflector packages occur preferentially downstream of hydraulic-potential ($\phi$) saddles and adverse bed slopes.
+- **H3 (Grid Discrepancies):** Large radar-minus-grid bed differences (BedMachine v4, Bedmap3) occur where grid survey support (`data_count` / non-source masks) is weak.
+
+## 2. Proposed Gate Thresholds (G0–G7)
+
+| Gate | Go Criterion | No-Go Action |
+|---|---|---|
+| **G0 Audit** | 3+ lake outlines crossed by radar; 500+ line-km; 5+ crossovers; 2+ sources independent of OPR radar (ATL11 + ≥1 other); download est. ≤ 16 GB (cap 20 GB); no published duplicate | Narrow hypotheses or switch to David Glacier |
+| **G1 QA** | ≥ 90% frames load; on 100 hand-checked columns, artefact flags achieve precision ≥ 0.9 and recall ≥ 0.9 | Fix QA filters |
+| **G2 Physics** | Crossover median abs bed diff ≤ 50 m; reflectivity bias ≤ 3 dB (evaluate within-season & between-season separately); unit tests pass | Fix picks/datum/attenuation; drop reflectivity claims if failed |
+| **G3 Detectors** | On injections, ≥ 50% recovery for reference size & SNR at ≤ 1 false alarm / 100 line-km; positive/dry controls behave as expected | Revise or publish as insensitive |
+| **G4 ML** | Masked autoencoder beats PCA by ≥ 0.10 recall at equal FAR (95% bootstrap CI > 0) | Keep PCA |
+| **G5 Labels** | Two-labeller Cohen's $\kappa$ ≥ 0.6 on 30 blind candidates | Tighten label definitions |
+| **G6 Freeze** | (1) Same weights + inputs rerun: top-50 overlap ≥ 98%; (2) Full retrain from manifest: top-50 overlap ≥ 90% | Fix nondeterminism |
+| **G7 Preprint** | Every listed candidate has an Evidence Card (PDF + JSON), Tier A or B, and expert review | Publish as null or sensitivity study |
+
+## 3. Additional Controls & Risk Notes
+
+- **"No bed" deep-trunk class:** Retained as an explicit class with line-km accounted for (never dropped).
+- **Vertical datum:** All elevations converted to a single vertical datum before differencing (verify GPS ellipsoidal vs. geoid for each radar source at G0).
+- **Float16 policy:** Only *after* dB conversion and normalization; round-trip error verified `< 0.05 dB`. Coords, times, picks, and physics features stay `float64` / `float32`.
+- **Download cap:** 20 GB total (requires explicit user approval to exceed, regardless of Google Drive quota).
+
+## 4. Change Log
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-28 | Adopted v3 Hybrid (Local < 5 GB + Colab CPU/T4 + Google Drive archive) | Minimize local disk/GPU requirements while preserving Gate G6 reproducibility and provenance |
+| 2026-12-28 | Initialized repo scaffold and Phase 0 Colab notebooks | Step 1 of v3 Section 8 |

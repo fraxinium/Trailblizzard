@@ -1,0 +1,94 @@
+# Recovery Glacier Multi-Sensor Discovery Pipeline (v3 Hybrid)
+# Freeze changes before inspecting test-split results; log edits in PREREGISTRATION.md
+
+project:
+  name: trailblizzard
+  run_id: phase0_audit
+  region: recovery_glacier
+  fallback_region: david_glacier
+  crs: EPSG:3031
+  seed: 42
+
+# Approximate Recovery Glacier bounding box in lon/lat [min_lon, min_lat, max_lon, max_lat]
+# Refine once exact lake outlines are loaded in Phase 0.
+aoi:
+  bbox_lonlat: [-40.0, -83.5, -10.0, -79.0]
+  lake_outline_buffers_km: [0, 2, 5]
+
+limits:
+  max_download_gb: 20.0
+  g0_target_download_gb: 16.0
+  laptop_target_gb: 5.0
+
+drive:
+  root: /content/drive/MyDrive/trailblizzard
+  subdirs:
+    - raw
+    - features
+    - shards
+    - checkpoints
+    - outputs
+    - manifests
+    - env
+
+sources:
+  opr:
+    candidate_collections:
+      - 2011_Antarctica_DC8
+      - 2012_Antarctica_DC8
+    data_product: CSARP_standard
+  bedmachine_v4:
+    nsidc_id: NSIDC-0756
+    doi: 10.5067/POJQI54A45HX
+  bedmap3:
+    doi: 10.5285/2d0e4791-8e20-46a3-80e4-f5f6716025d2
+  awi_2014:
+    thickness_doi: 10.1594/PANGAEA.894292
+    attenuation_doi: 10.1594/PANGAEA.894289
+  stac:
+    rema: https://stac.pgc.umn.edu/api/v1/
+    itslive: https://stac.itslive.cloud
+
+patch:
+  height: 128
+  width: 128
+  stride: 64
+  max_nan_fraction: 0.20
+  float16_max_roundtrip_db: 0.05
+
+qa:
+  max_roll_deg: 5.0
+  multiple_factor: 2.0
+
+training:
+  deterministic: true
+  cublas_workspace_config: ":4096:8"
+  checkpoint_every_minutes: 12
+  keep_last_checkpoints: 3
+  max_sweep_configs: 6
+  selected_seeds: 3
+  mixed_precision: false  # start fp32; enable only if verified to match
+
+gates:
+  g0:
+    min_crossed_lakes: 3
+    min_line_km: 500
+    min_crossovers: 5
+    min_independent_sources: 2
+  g1:
+    min_loaded_frame_frac: 0.90
+    min_qa_precision: 0.90
+    min_qa_recall: 0.90
+  g2:
+    max_crossover_bed_mad_m: 50.0
+    max_reflectivity_bias_db: 3.0
+  g3:
+    min_injection_recovery: 0.50
+    max_false_alarms_per_100km: 1.0
+  g4:
+    min_recall_gain_over_pca: 0.10
+  g5:
+    min_cohens_kappa: 0.60
+  g6:
+    min_rerun_same_weights_top50_overlap: 0.98
+    min_retrain_top50_overlap: 0.90
