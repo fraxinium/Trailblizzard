@@ -1,10 +1,10 @@
 # Preregistration: Trailblizzard — Recovery Glacier Discovery Pipeline (v3 Hybrid)
 
-**Status:** Draft — freeze before inspecting test-split results  
+**Status:** G0 Conditional Go (2026-12-29) — narrowed to **Rec1-2 case study**; analysis plan pending operator approval prior to any bed-strength result  
 **Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
-**Target region:** Recovery Glacier, East Antarctica (fallback: David Glacier)  
+**Target region:** Recovery Glacier, East Antarctica — **primary target: `Rec1-2`** (`Rec2` set aside, `RecN2` supporting only)  
 **CRS:** EPSG:3031 (Antarctic Polar Stereographic)  
-**Active brief:** `v3_hybrid` (governs execution/storage/reproducibility alongside `v2` science/gates)
+**Active brief:** `ANTIGRAV_HANDOFF.md` (2026-12-29) overrides older `v2`/`v3` plans where they differ.
 
 ---
 
@@ -43,3 +43,5 @@
 |---|---|---|
 | 2026-12-28 | Adopted v3 Hybrid (Local < 5 GB + Colab CPU/T4 + Google Drive archive) | Minimize local disk/GPU requirements while preserving Gate G6 reproducibility and provenance |
 | 2026-12-28 | Initialized repo scaffold and Phase 0 Colab notebooks | Step 1 of v3 Section 8 |
+| 2026-12-29 | **Gate G0 Conditional Go:** narrowed H1 scope to **Rec1-2 case study** (`Rec2` bed hidden by haze; `RecN2` very faint / supporting only; 3+ usable lakes not met; outside echo presence 65% vs 70% target) | Lake-outline audit (`04–08`) supersedes hand-drawn AOI (`430 frames / 21,294 km`); 191 frames near outlines, 86 frames / 1,490 unique km / 115 crossovers / 2.33 GB within 10 km of SF2018 lakes |
+| 2026-12-29 | Deferred autoencoder, 5-detector pipeline, and bulk downloads | Revisit only if physics-based Rec1-2 bed-echo strength comparison gives a reason |
