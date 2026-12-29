@@ -39,4 +39,15 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `2018`: 75.7% in (-0.3 pp) / 60.2% out (+0.2 pp)
       - `ALL`: **75.6% in (-0.4 pp) / 65.0% out (0.0 pp)**
     - Visual note from `2014`/`2018` radargrams: clear bed step/gap inside `Rec1-2` (~17 km in 2014, ~7–9 km in 2018) and shallower bed outside at frame ends (confirms thickness matching is essential).
+  - **Task 3 PASS (`10_task3_threshold_window_sensitivity.ipynb`, 36 frames, 0 failed):**
+    - Threshold sensitivity (`W=0.5 µs, GAP=2.0 µs`, primary stays `6.0 dB`):
+      - `3.0 dB`: 85.9% in / 82.8% out (FA 6.4% / 13.2%) — loose; `2012` flips (84.9% in vs 87.4% out).
+      - **`6.0 dB` (primary):** 75.6% in / 65.0% out (FA 1.7% / 4.5%) — +10.6 pp gap.
+      - `10.0 dB`: 62.0% in / 48.3% out (FA 0.2% / 1.3%) — +13.7 pp gap.
+    - Window/offset sensitivity (`THR=6.0 dB`):
+      - Primary (`W=0.50 µs, GAP=2.0 µs`): 75.6% in / 65.0% out (FA 1.7% / 4.5%).
+      - Non-overlapping settings (`W=0.25–1.00 µs, GAP=2.0–3.0 µs`) stay stable (~8.5–11.7 pp gap).
+      - `GAP=3.0 µs` lowers FA across all windows (0.4–1.2% in, 2.4–3.5% out).
+      - `W=1.00 µs, GAP=1.5 µs` overlaps the signal & noise windows (`0.5 µs`), spiking FA to 15.3% / 18.3%.
+    - Diagnostic clue: outside FA is consistently ~2.5–3× higher than inside across all settings — likely noisier/shallower bed or trailing coda outside the lake. Still **not** evidence of water (uncontrolled thickness/roughness/attenuation).
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
