@@ -20,7 +20,7 @@
 ## 2. Gate G0 Decision & Proposed `Rec1-2` Analysis Plan
 
 > **G0 decision: conditional go, scope narrowed to a case study of Rec1-2.**  
-> Echo seen at picked points: 76% inside, 65% outside (threshold 70%).  
+> Echo seen at picked points: 76% inside, 65% outside (threshold 70%). **Note:** these `Rec1-2` echo-presence results had **already been seen** before the analysis plan below was written.  
 > Rec2 set aside (bed hidden in the viewed frames). RecN2 supporting only.  
 > Original aim of 3+ usable lakes not met.  
 > **Before comparing echo strength:**
@@ -36,6 +36,10 @@
 - **Censoring:** Missing echoes treated as below the noise level (censored / "weaker than noise"), never dropped.
 - **Bandwidth separation:** `9.5 MHz` (`2009–2012`) and `50 MHz` (`2014–2018`) analysed separately; all seasons reported.
 - **Statistics:** Two-sided test (brighter and dimmer); block bootstrap along track (traces are not independent); synthetic injection to determine the smallest detectable difference.
+- **Proposed additions from Lindzey et al. (2020) *(pending operator approval)*:**
+  1. Repeat the inside-vs-outside comparison with the `Rec1-2` outline **shrunk and enlarged** by distances fixed prior to running the strength test (guards against misplaced outlines mixing inside and outside).
+  2. Treat **hydraulic potential** lows/flats as a **secondary, exploratory check** (not a primary test).
+- **Context note:** Echoes appearing *more* often inside `Rec1-2` (76% vs 65%) does **not** contradict Hills (2024) finding *weaker* echoes at Whillans active lakes (different observables), and provides **no** evidence of water on its own.
 - **Deferred:** Autoencoder, 5-detector pipeline, and bulk download of all frames remain deferred unless the physics comparison gives a reason to revisit.
 
 ## 3. Proposed Gate Thresholds (G0–G7)
