@@ -1,6 +1,6 @@
 # Preregistration: Trailblizzard — Recovery Glacier Discovery Pipeline (v3 Hybrid)
 
-**Status:** G0 Conditional Go (2026-12-29) — narrowed to **Rec1-2 case study**; analysis plan pending operator approval prior to any bed-strength result  
+**Status:** G0 Conditional Go (2026-12-29) — narrowed to **Rec1-2 case study**; **Task 4 Physics Analysis Plan APPROVED & FROZEN (2026-12-29)** prior to any bed-strength result  
 **Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
 **Target region:** Recovery Glacier, East Antarctica — **primary target: `Rec1-2`** (`Rec2` set aside, `RecN2` supporting only)  
 **CRS:** EPSG:3031 (Antarctic Polar Stereographic)  
@@ -29,15 +29,16 @@
 > - treat missing echoes as "weaker than noise", never drop them;
 > - test both brighter and dimmer.
 
-### Proposed Physics Analysis Plan *(pending operator approval before any strength result)*
+### Approved Physics Analysis Plan *(FROZEN 2026-12-29, prior to any bed-strength result)*
 
-- **Observable:** Power at the bed peak; correct geometric spreading; evaluate attenuation as a **range of rates**, not one fixed value.
+- **Observable:** Power at the bed peak (`ds.Data` confirmed linear `radar echo power`, `float32`, so `10 * log10` is exact); correct geometric spreading; evaluate attenuation as a **range of rates**, not one fixed value.
+- **Window non-overlap guard:** Primary `W = 0.50 µs`, `GAP = 2.0 µs`, `THR = 6.0 dB`. Enforce `assert gap > 2 * w` in code so signal and noise windows can never overlap.
 - **Controls:** Outside controls matched on ice thickness and near-surface noise, chosen **without looking at bed power**.
 - **Censoring:** Missing echoes treated as below the noise level (censored / "weaker than noise"), never dropped.
 - **Bandwidth separation:** `9.5 MHz` (`2009–2012`) and `50 MHz` (`2014–2018`) analysed separately; all seasons reported.
 - **Statistics:** Two-sided test (brighter and dimmer); block bootstrap along track (traces are not independent); synthetic injection to determine the smallest detectable difference.
-- **Proposed additions from Lindzey et al. (2020) *(pending operator approval)*:**
-  1. Repeat the inside-vs-outside comparison with the `Rec1-2` outline **shrunk and enlarged** by distances fixed prior to running the strength test (guards against misplaced outlines mixing inside and outside).
+- **Approved additions from Lindzey et al. (2020):**
+  1. Repeat the inside-vs-outside comparison with the `Rec1-2` outline **shrunk and enlarged** (`−2 km` and `+2 km`, fixed prior to running the strength test) to guard against misplaced outlines mixing inside and outside.
   2. Treat **hydraulic potential** lows/flats as a **secondary, exploratory check** (not a primary test).
 - **Context note:** Echoes appearing *more* often inside `Rec1-2` (76% vs 65%) does **not** contradict Hills (2024) finding *weaker* echoes at Whillans active lakes (different observables), and provides **no** evidence of water on its own.
 - **Deferred:** Autoencoder, 5-detector pipeline, and bulk download of all frames remain deferred unless the physics comparison gives a reason to revisit.

@@ -50,4 +50,8 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `GAP=3.0 µs` lowers FA across all windows (0.4–1.2% in, 2.4–3.5% out).
       - `W=1.00 µs, GAP=1.5 µs` overlaps the signal & noise windows (`0.5 µs`), spiking FA to 15.3% / 18.3%.
     - Diagnostic clue: outside FA is consistently ~2.5–3× higher than inside across all settings — likely noisier/shallower bed or trailing coda outside the lake. Still **not** evidence of water (uncontrolled thickness/roughness/attenuation).
+    - **Footnotes checked (2026-12-29):**
+      - `W=0.25 µs` pick-count dip (`17,834` at `GAP=2.0` → `17,436` at `GAP=3.0`, vs fixed `18,338` at `W=0.50` / `1.00`) is caused by the `b - a < 3` sample-count guard in `peak()` (`2 * W = 0.50 µs` can fall to 2 samples depending on `twtt` spacing/phase). Primary `W=0.50 µs` is unaffected (`18,338` in / `20,775` out across all `GAP`).
+      - Non-overlap guard `assert gap > 2 * w` locked into Task 4 preregistration and future notebooks.
+  - **Task 4 APPROVED & FROZEN (2026-12-29):** Core physics analysis plan + both Lindzey et al. (2020) additions (`−2 km`/`+2 km` outline sensitivity; hydraulic potential exploratory check) locked in `PREREGISTRATION.md` before any bed-strength result.
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
