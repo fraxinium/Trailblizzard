@@ -28,5 +28,15 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - **Resume-test rising "loss" (`0.015 → 0.107`) explained (Known Issue #5):** `00_session_setup_and_resume_test.ipynb` runs a pure Gaussian random walk (`w = w - 0.5 * randn`) from `w = 0`, not gradient descent on `||w||²`, so `sum(w²)` grows monotonically in expectation while still verifying exact RNG/checkpoint determinism.
   - **Pinned `xopr==0.7.0`** in `env/colab-notes.md` (Known Issue #6).
   - **Deferred:** No autoencoder, no 5-detector pipeline, no bulk download of all frames.
-  - **Task 2 prep (`09_reproduce_rec1_2_g0.ipynb`, `1dfa163`):** Combined `04` + `05–08` into one standalone Colab CPU notebook with fixed map axis labels (`x` = Easting, `y` = Northing), cyan inside-lake radargram shading, auto `twtt` y-limit (no `45 µs` cutoff), `env/colab.lock` capture, and `ds.Data.dtype`/`attrs` unit inspection. Pending Colab execution.
+  - **Task 2 PASS (`09_reproduce_rec1_2_g0.ipynb` run in Colab CPU, Python 3.13.18, `xopr==0.7.0`):**
+    - `Rec1-2` loaded (`x=-477837.4922, y=841946.2382`, EPSG:3031 assumed, area `574.3 km²`); 36 frames within 10 km (`2011`: 9, `2012`: 7, `2014`: 7, `2016`: 7, `2018`: 6).
+    - **Units confirmed:** `Data_20121018_02_003` has `dtype=float32`, `long_name='radar echo power'`, `comment='Radar echo power in linear scale'` → `10 * np.log10(...)` is exact.
+    - **Exact match within ±0.5 pp** (threshold ±2 pp):
+      - `2011`: 52.6% in (-0.4 pp) / 47.0% out (0.0 pp)
+      - `2012`: 75.4% in (+0.4 pp) / 68.8% out (-0.2 pp)
+      - `2014`: 86.8% in (-0.2 pp) / 78.5% out (+0.5 pp)
+      - `2016`: 80.7% in (-0.3 pp) / 64.8% out (-0.2 pp)
+      - `2018`: 75.7% in (-0.3 pp) / 60.2% out (+0.2 pp)
+      - `ALL`: **75.6% in (-0.4 pp) / 65.0% out (0.0 pp)**
+    - Visual note from `2014`/`2018` radargrams: clear bed step/gap inside `Rec1-2` (~17 km in 2014, ~7–9 km in 2018) and shallower bed outside at frame ends (confirms thickness matching is essential).
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
