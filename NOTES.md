@@ -54,4 +54,15 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `W=0.25 µs` pick-count dip (`17,834` at `GAP=2.0` → `17,436` at `GAP=3.0`, vs fixed `18,338` at `W=0.50` / `1.00`) is caused by the `b - a < 3` sample-count guard in `peak()` (`2 * W = 0.50 µs` can fall to 2 samples depending on `twtt` spacing/phase). Primary `W=0.50 µs` is unaffected (`18,338` in / `20,775` out across all `GAP`).
       - Non-overlap guard `assert gap > 2 * w` locked into Task 4 preregistration and future notebooks.
   - **Task 4 APPROVED & FROZEN (2026-12-29):** Core physics analysis plan + both Lindzey et al. (2020) additions (`−2 km`/`+2 km` outline sensitivity; hydraulic potential exploratory check) locked in `PREREGISTRATION.md` before any bed-strength result.
+  - **Task 6 PASS (`12_task6_rec1_2_height_series.ipynb`, Zenodo `18354195`, 2026-12-29):**
+    - `Rec1-2` files exist only in `lake outlines.zip` (`Rec1-2.csv`, 51 lines) and `long-term elevation changes of lakes.zip` (`Rec1-2_is_dz.dat`, `Rec1-2_atm_dz.dat`, `Rec1-2_is2_dz.dat`; comma-separated `[year, dz]`). `crossover analysis.zip` and `repeat-track analysis.zip` have **no `Rec1-2` files**.
+    - **ATM (`atm`, 5 pts, 2011.82–2018.80)** hits all 5 radar seasons within `≤ 0.03 yr` (`within_1yr = True` for every season):
+      - `2011` (`9.5 MHz`): `2011.82`, `dz = 3.93` (gap `+0.02 yr`)
+      - `2012` (`9.5 MHz`): `2012.80`, `dz = 3.48` (gap `-0.00 yr`)
+      - `2014` (`50 MHz`): `2014.83`, `dz = 2.32` (gap `+0.03 yr`, **ATM minimum**)
+      - `2016` (`50 MHz`): `2016.81`, `dz = 2.45` (gap `+0.01 yr`)
+      - `2018` (`50 MHz`): `2018.80`, `dz = 2.85` (gap `-0.00 yr`)
+    - **ICESat (`is`, 17 pts, 2003.83–2009.76):** rises from `0.0` to peak `~5.4` (~2008), ends at `4.58` (`2009.76`, `2.04–9.04 yr` before radar).
+    - **ICESat-2 (`is2`, 57 pts, 2018.79–2023.4):** overlaps only `2018` (`gap = -0.01 yr`, `dz = 2.59`; `~0.26` offset below `atm`'s `2.85` at `2018.80` — likely sensor tie-in/datum offset, not a step). Ranges `~2.3–2.8` through 2023.
+    - **Takeaway for Task 7:** `2011` & `2012` (`9.5 MHz`) were flown during a **published drainage/lowering phase** (`3.93 → 3.48`), while `2014–2018` (`50 MHz`) span the **low-stand and modest refill** (`2.32 → 2.45 → 2.85`). Do not mix pre-2010 `is` or post-2018 `is2` as contemporaneous with `2011–2016`. Units assumed meters per Zenodo README.
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
