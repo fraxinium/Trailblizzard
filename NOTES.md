@@ -110,3 +110,18 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - Chord artefacts **fixed** (clean map with contiguous `500 m` segments). `56` total intersections (`38` excluded in `Rec1-2 + 2 km`, `18` kept outside).
   - Unpicked losses now visible: `2011` (`2` lost unpicked, `1` both-det `-1.98 dB`, angle `44.4°`); `2016-2014` (`3` lost unpicked, `2` both-det `+3.94 dB`, angle **`0.7°`** nearly parallel!); `2018-2014` (`1` lost unpicked, angle `2.4°`); `2018-2016` (`1` lost unpicked, angle `2.1°`); `2012-2011` (`2` lost unpicked, `1` both-det `+4.57 dB`, angle `55.2°`).
   - All 5 seasons still **`not testable`** at `10 km`. Next: widen `QUERY_BUFFER_KM` from `10.0` → `50.0` (logged in `PREREGISTRATION.md` before running).
+- **2026-12-30 Gate G2 50 km run (`14_gate_g2_crossovers.ipynb`, 94 frames, 11 flights, 180,099 traces, 36,195 unpicked = `20.1%`, 0 failed):**
+  - **Vertical datum confirmed identical across all 5 seasons (`2011, 2012, 2014, 2016, 2018`):** `units='m'`, `height_above_reference_ellipsoid` (WGS84).
+  - Intersections (same band, contiguous `500 m` segments): `155` total (`38` excluded inside `Rec1-2 + 2 km`, **`117` kept outside**).
+  - **Within-season (`100 m` primary):** ALL 5 seasons **`not testable`** under rule `(l2)` (`n < 30`):
+    - `2011 (9.5 MHz)`: `n_total=15`, `n_both_det=11`, `n_one_sided=1`, `n_lost_unpicked=3`, `med_angle=50.6°`, `med_signed=-0.64 dB`, `med_abs=1.98 dB`, `med_abs_bed=14.1 m` → **`not testable`** (`l1_flight_fail=False`).
+    - `2014 (50 MHz)`: `n_total=2`, `n_both_det=2`, `med_angle=56.8°`, `med_signed=+0.42 dB`, `med_abs=0.66 dB`, `med_abs_bed=5.1 m` → **`not testable`**.
+    - `2012`, `2016`, `2018`: `0` intersections → **`not testable`**.
+  - **Revised `(l1)` per-flight:** ALL flights `not testable` (`n=1–7`). Note `Data_20111020_02` shows `-5.08 dB` on only `n=2`.
+  - **Between-season (`100 m` primary — major calibration finding):**
+    - `50 MHz: 2016 - 2014`: `n_total=47`, **`n_both_det=32`**, `n_one_sided=5`, `n_lost_unpicked=12`, `med_signed=+2.25 dB`, `med_abs=2.47 dB`, `med_abs_bed=6.0 m` → **`pass`**. *Caveat:* `med_angle=0.7°` (mostly nearly parallel repeat tracks, not independent high-angle crossings). At `250 m`: `n=35`, `+2.51 dB`, `5.7 m` (`pass`).
+    - `50 MHz: 2018 - 2014`: `n=11`, `med_angle=61.6°`, **`+5.95 dB`**, `14.3 m` → **`not testable`** (`250 m`: `n=12`, `+4.20 dB`).
+    - `50 MHz: 2018 - 2016`: `n=10`, `med_angle=50.8°`, **`+4.31 dB`**, `16.9 m` → **`not testable`** (`250 m`: `n=11`, `+3.43 dB`).
+    - `9.5 MHz: 2012 - 2011`: `n=11`, `med_angle=54.2°`, **`+12.12 dB`**, `23.7 m` → **`not testable`** (`250 m`: `n=13`, `+11.38 dB`).
+  - **Addendum `(i)` other-lake controls (50 km run):** `2,892 / 125,566` (`2.30%`) picked outside traces fell in other outlines (`Rec1-1`, `Rec2`, `RecN1`). Exact `10 km` Task 7 control overlap will be computed directly in amended `13_task7_bed_strength.ipynb`.
+  - **Consequence under rule `(l2)`:** Do **NOT** pool seasons in amended Task 7; report every season individually and keep cross-season power comparisons forbidden (given the `+12.1 dB` `2012–2011` and `+4.3–6.0 dB` `2018` offsets).
