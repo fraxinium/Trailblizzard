@@ -125,3 +125,28 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - `9.5 MHz: 2012 - 2011`: `n=11`, `med_angle=54.2°`, **`+12.12 dB`**, `23.7 m` → **`not testable`** (`250 m`: `n=13`, `+11.38 dB`).
   - **Addendum `(i)` other-lake controls (50 km run):** `2,892 / 125,566` (`2.30%`) picked outside traces fell in other outlines (`Rec1-1`, `Rec2`, `RecN1`). Exact `10 km` Task 7 control overlap will be computed directly in amended `13_task7_bed_strength.ipynb`.
   - **Consequence under rule `(l2)`:** Do **NOT** pool seasons in amended Task 7; report every season individually and keep cross-season power comparisons forbidden (given the `+12.1 dB` `2012–2011` and `+4.3–6.0 dB` `2018` offsets).
+- **2026-12-30 Amended Task 7 run (`13_task7_bed_strength.ipynb`, commit `1df2415`, `outputs/task7_amended/`, 36 frames, 46,527 total traces, 0 failed):**
+  - **Bootstrap self-test:** PASSED (`constant diff=4.0 → obs=CI=4.0 dB`). No pooled rows per rule `(l2)`. All 5 seasons carry `g2_status = not testable`.
+  - **Amendment `(b)` unpicked traces dropped (`10 km` box, `in_0`) — strong inside/outside asymmetry:**
+    - `2011 (9.5 MHz)`: out `1,150 / 5,692` (**`20.2%`**) vs in `281 / 3,378` (`8.3%`).
+    - `2012 (9.5 MHz)`: out `949 / 3,136` (**`30.3%`**) vs in `19 / 1,732` (`1.1%`).
+    - `2014 (50 MHz)`: out `1,432 / 8,132` (**`17.6%`**) vs in `22 / 4,930` (`0.4%`).
+    - `2016 (50 MHz)`: out `1,575 / 5,805` (**`27.1%`**) vs in `81 / 3,426` (`2.4%`).
+    - `2018 (50 MHz)`: out `1,588 / 4,696` (**`33.8%`**) vs in `325 / 5,600` (`5.8%`).
+  - **Addendum `(i)` other-lake controls (`10 km` box):** `69 / 20,767` (`0.33%`) picked outside traces — all in `2011 Rec1-1`. Excluding them changes `2011` by `0.01 dB` and all other seasons by `0.00 dB`.
+  - **Amended primary comparison (`0 km`, `GAP=2.0 µs`, `THR=6 dB`, `N_a=12 dB/km`, two-sided `2 km` block bootstrap `B=2000`, inside & outside resampled independently):**
+    - `2011 (9.5 MHz)` (`g2: not testable, n=11`): **`+3.68 dB`** `[+1.36, +6.06]`, `p=0.001` **`sig`** (`excl other lakes`: `+3.67 dB` `[+1.36, +6.07]`, `p=0.001`; `n=3,097`, `uniq_out=1,252`, `max_reuse=28`, `nb=53/59`, `cens=38.3%/51.1%`, `med_d=1.94`, `det_only=3.79`).
+    - `2012 (9.5 MHz)` (`g2: not testable, n=0`): **`+4.98 dB`** `[+1.33, +8.10]`, `p=0.009` **`sig`** (`excl`: `[+1.22, +8.10]`, `p=0.009`; `n=1,713`, `uniq_out=471`, `max_reuse=73`, `nb=26/27`, `cens=21.3%/32.7%`, `med_d=4.46`, `det_only=6.21`).
+    - `2014 (50 MHz)` (`g2: not testable, n=2`): **`+6.02 dB`** `[+2.08, +9.97]`, `p=0.002` **`sig`** (`excl`: `[+2.01, +9.93]`, `p=0.003`; `n=4,908`, `uniq_out=1,431`, `max_reuse=69`, `nb=40/43`, `cens=5.3%/3.9%`, `med_d=5.60`, `det_only=6.52`).
+    - `2016 (50 MHz)` (`g2: not testable, n=0`): **`+5.05 dB`** `[+1.41, +7.78]`, `p=0.014` **`sig`** (`excl`: `[+1.33, +7.87]`, `p=0.010`; `n=3,345`, `uniq_out=728`, `max_reuse=193`, `nb=28/28`, `cens=11.4%/16.3%`, `med_d=5.37`, `det_only=5.54`).
+    - **`2018 (50 MHz)`** (`g2: not testable, n=0`): **`+4.37 dB`** `[-0.29, +8.85]`, `p=0.056` **`null`** (`excl`: `[-0.10, +8.69]`, `p=0.054`; `n=5,231`, `uniq_out=1,074`, `max_reuse=109`, `nb=43/23`, `cens=9.5%/6.7%`, `med_d=4.10`, `det_only=4.71`). *Flipped from `sig` to `null` once outside blocks were properly resampled.*
+  - **Threshold sensitivity (`THR = 3 / 6 / 10 dB`):** sign and significance unchanged in every season (`2011, 2012, 2014, 2016` all `sig`; `2018` `null` at all three thresholds: `p=0.088 / 0.074 / 0.076`).
+  - **Key sensitivity patterns (per season):**
+    - `N_a ∈ {8, 16} dB/km`, `GAP=3.0 µs`, `−6 dB` censoring penalty, and excluding Task 5 flagged frames (`2014`: `+7.65 dB` `sig`; `2018`: `+4.05 dB` `null`) do not change any season's verdict.
+    - **Monotonic outline gradient (`−2 km > 0 km > +2 km`) in all 5/5 seasons:**
+      - `2011`: `+7.49` (`sig`) → `+3.68` (`sig`) → `+2.82` (`sig`)
+      - `2012`: `+7.13` (`sig`) → `+4.98` (`sig`) → `+1.25` (`null`, `p=0.488`)
+      - `2014`: `+7.57` (`sig`) → `+6.02` (`sig`) → `+5.05` (`sig`)
+      - `2016`: `+6.60` (`sig`) → `+5.05` (`sig`) → `+2.64` (`null`, `p=0.268`)
+      - `2018`: `+5.80` (`sig`, `p=0.006`) → `+4.37` (`null`) → `+3.88` (`null`, `p=0.209`)
+  - **Verdict & caveats:** Candidate signal persists in **4 of 5 seasons** (`2011, 2012, 2014, 2016`) and is **`null` in `2018`** (though `+5.80 dB` `sig` inside `−2 km`). High outside-trace reuse (`2016`: `max=193`, `2018`: `109`), asymmetric unpicked dropout (`17.6–33.8%` out vs `0.4–8.3%` in), and `not testable` within-season Gate G2 remain active caveats. **Invalid synthetic injection removed; next required check is the placebo test** (plus valid injection in placebo areas).
