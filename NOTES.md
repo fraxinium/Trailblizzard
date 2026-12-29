@@ -54,6 +54,15 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `W=0.25 µs` pick-count dip (`17,834` at `GAP=2.0` → `17,436` at `GAP=3.0`, vs fixed `18,338` at `W=0.50` / `1.00`) is caused by the `b - a < 3` sample-count guard in `peak()` (`2 * W = 0.50 µs` can fall to 2 samples depending on `twtt` spacing/phase). Primary `W=0.50 µs` is unaffected (`18,338` in / `20,775` out across all `GAP`).
       - Non-overlap guard `assert gap > 2 * w` locked into Task 4 preregistration and future notebooks.
   - **Task 4 APPROVED & FROZEN (2026-12-29):** Core physics analysis plan + both Lindzey et al. (2020) additions (`−2 km`/`+2 km` outline sensitivity; hydraulic potential exploratory check) locked in `PREREGISTRATION.md` before any bed-strength result.
+  - **Task 5 Blind Hand-Check — human labels COMPLETE (2026-12-29, 100/100 traces):**
+    - Final tally: **`74 good_bed` | `14 no_echo` | `10 unclear` | `2 bad_pick`**.
+    - *Key QA/physics findings for Task 7:*
+      - **`#48` (`50 MHz | inside`, `bad_pick`):** double line ~0.9–1.0 µs (~76–84 m) apart; red pick sits on **lower** line instead of first continuous reflector (Lindzey et al., 2020, Sec. 3.3.1 / Blankenship et al., 2001).
+      - **`#82` (`9.5 MHz | outside`, `bad_pick`):** pick sits ~2.0–2.5 µs (~168–211 m) **above** clear continuous bed (off-nadir clutter/flank); at `GAP=2.0 µs`, noise window `n1` lands on the true bed.
+      - **Sub-bed parallel bands / multi-line stacks** (`#10`, `#16`, `#19`, `#24`, `#46`, `#87`): directly motivates checking `GAP=3.0 µs` alongside `GAP=2.0 µs` in Task 7.
+      - **Shallow haze/no-echo picks** (`#84` `50 MHz | outside` ~17.5 µs, `#94` `9.5 MHz | outside` ~16.5–17 µs with abrupt black cutoff ~22.5 µs): reinforces thickness matching & shallow-pick flagging.
+      - **Abrupt step transition** (`#80` `9.5 MHz | inside`).
+    - *Remaining check:* compare the 100 `human_label` entries against `handcheck_100_key_DO_NOT_PEEK.csv` on Colab Drive to record exact auto-vs-human disagreement rate.
   - **Task 6 PASS (`12_task6_rec1_2_height_series.ipynb`, Zenodo `18354195`, 2026-12-29):**
     - `Rec1-2` files exist only in `lake outlines.zip` (`Rec1-2.csv`, 51 lines) and `long-term elevation changes of lakes.zip` (`Rec1-2_is_dz.dat`, `Rec1-2_atm_dz.dat`, `Rec1-2_is2_dz.dat`; comma-separated `[year, dz]`). `crossover analysis.zip` and `repeat-track analysis.zip` have **no `Rec1-2` files**.
     - **ATM (`atm`, 5 pts, 2011.82–2018.80)** hits all 5 radar seasons within `≤ 0.03 yr` (`within_1yr = True` for every season):
