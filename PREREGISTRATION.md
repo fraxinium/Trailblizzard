@@ -17,7 +17,28 @@
 - **H2 (Off-Bed / Basal Accretion Packages):** Off-bed reflector packages occur preferentially downstream of hydraulic-potential ($\phi$) saddles and adverse bed slopes.
 - **H3 (Grid Discrepancies):** Large radar-minus-grid bed differences (BedMachine v4, Bedmap3) occur where grid survey support (`data_count` / non-source masks) is weak.
 
-## 2. Proposed Gate Thresholds (G0–G7)
+## 2. Gate G0 Decision & Proposed `Rec1-2` Analysis Plan
+
+> **G0 decision: conditional go, scope narrowed to a case study of Rec1-2.**  
+> Echo seen at picked points: 76% inside, 65% outside (threshold 70%).  
+> Rec2 set aside (bed hidden in the viewed frames). RecN2 supporting only.  
+> Original aim of 3+ usable lakes not met.  
+> **Before comparing echo strength:**
+> - match outside controls on ice thickness and near-surface noise;
+> - analyse 9.5 MHz and 50 MHz seasons separately, report all seasons;
+> - treat missing echoes as "weaker than noise", never drop them;
+> - test both brighter and dimmer.
+
+### Proposed Physics Analysis Plan *(pending operator approval before any strength result)*
+
+- **Observable:** Power at the bed peak; correct geometric spreading; evaluate attenuation as a **range of rates**, not one fixed value.
+- **Controls:** Outside controls matched on ice thickness and near-surface noise, chosen **without looking at bed power**.
+- **Censoring:** Missing echoes treated as below the noise level (censored / "weaker than noise"), never dropped.
+- **Bandwidth separation:** `9.5 MHz` (`2009–2012`) and `50 MHz` (`2014–2018`) analysed separately; all seasons reported.
+- **Statistics:** Two-sided test (brighter and dimmer); block bootstrap along track (traces are not independent); synthetic injection to determine the smallest detectable difference.
+- **Deferred:** Autoencoder, 5-detector pipeline, and bulk download of all frames remain deferred unless the physics comparison gives a reason to revisit.
+
+## 3. Proposed Gate Thresholds (G0–G7)
 
 | Gate | Go Criterion | No-Go Action |
 |---|---|---|
@@ -30,14 +51,14 @@
 | **G6 Freeze** | (1) Same weights + inputs rerun: top-50 overlap ≥ 98%; (2) Full retrain from manifest: top-50 overlap ≥ 90% | Fix nondeterminism |
 | **G7 Preprint** | Every listed candidate has an Evidence Card (PDF + JSON), Tier A or B, and expert review | Publish as null or sensitivity study |
 
-## 3. Additional Controls & Risk Notes
+## 4. Additional Controls & Risk Notes
 
 - **"No bed" deep-trunk class:** Retained as an explicit class with line-km accounted for (never dropped).
 - **Vertical datum:** All elevations converted to a single vertical datum before differencing (verify GPS ellipsoidal vs. geoid for each radar source at G0).
 - **Float16 policy:** Only *after* dB conversion and normalization; round-trip error verified `< 0.05 dB`. Coords, times, picks, and physics features stay `float64` / `float32`.
 - **Download cap:** 20 GB total (requires explicit user approval to exceed, regardless of Google Drive quota).
 
-## 4. Change Log
+## 5. Change Log
 
 | Date | Change | Reason |
 |---|---|---|

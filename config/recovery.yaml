@@ -3,17 +3,19 @@
 
 project:
   name: trailblizzard
-  run_id: phase0_audit
+  run_id: rec1_2_case_study
   region: recovery_glacier
+  primary_target: Rec1-2
+  g0_status: conditional_go
   fallback_region: david_glacier
   crs: EPSG:3031
   seed: 42
 
-# Approximate Recovery Glacier bounding box in lon/lat [min_lon, min_lat, max_lon, max_lat]
-# Refine once exact lake outlines are loaded in Phase 0.
+# Initial hand-drawn bounding box (SUPERSEDED by lake-outline search in notebooks 04/09).
+# Retained only as historical reference.
 aoi:
-  bbox_lonlat: [-40.0, -83.5, -10.0, -79.0]
-  lake_outline_buffers_km: [0, 2, 5]
+  bbox_lonlat_superseded: [-40.0, -83.5, -10.0, -79.0]
+  lake_outline_buffers_km: [0, 2, 5, 10]
 
 limits:
   max_download_gb: 20.0
@@ -33,10 +35,17 @@ drive:
 
 sources:
   opr:
-    candidate_collections:
+    xopr_version: "0.7.0"
+    collections_9_5mhz:
+      - 2009_Antarctica_DC8
       - 2011_Antarctica_DC8
       - 2012_Antarctica_DC8
+    collections_50mhz:
+      - 2014_Antarctica_DC8
+      - 2016_Antarctica_DC8
+      - 2018_Antarctica_DC8
     data_product: CSARP_standard
+    layer_product: CSARP_layer
   bedmachine_v4:
     nsidc_id: NSIDC-0756
     doi: 10.5067/POJQI54A45HX

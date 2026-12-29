@@ -28,3 +28,5 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - **Resume-test rising "loss" (`0.015 → 0.107`) explained (Known Issue #5):** `00_session_setup_and_resume_test.ipynb` runs a pure Gaussian random walk (`w = w - 0.5 * randn`) from `w = 0`, not gradient descent on `||w||²`, so `sum(w²)` grows monotonically in expectation while still verifying exact RNG/checkpoint determinism.
   - **Pinned `xopr==0.7.0`** in `env/colab-notes.md` (Known Issue #6).
   - **Deferred:** No autoencoder, no 5-detector pipeline, no bulk download of all frames.
+  - **Task 2 prep (`09_reproduce_rec1_2_g0.ipynb`, `1dfa163`):** Combined `04` + `05–08` into one standalone Colab CPU notebook with fixed map axis labels (`x` = Easting, `y` = Northing), cyan inside-lake radargram shading, auto `twtt` y-limit (no `45 µs` cutoff), `env/colab.lock` capture, and `ds.Data.dtype`/`attrs` unit inspection. Pending Colab execution.
+  - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
