@@ -74,4 +74,22 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - **ICESat (`is`, 17 pts, 2003.83–2009.76):** rises from `0.0` to peak `~5.4` (~2008), ends at `4.58` (`2009.76`, `2.04–9.04 yr` before radar).
     - **ICESat-2 (`is2`, 57 pts, 2018.79–2023.4):** overlaps only `2018` (`gap = -0.01 yr`, `dz = 2.59`; `~0.26` offset below `atm`'s `2.85` at `2018.80` — likely sensor tie-in/datum offset, not a step). Ranges `~2.3–2.8` through 2023.
     - **Takeaway for Task 7:** `2011` & `2012` (`9.5 MHz`) were flown during a **published drainage/lowering phase** (`3.93 → 3.48`), while `2014–2018` (`50 MHz`) span the **low-stand and modest refill** (`2.32 → 2.45 → 2.85`). Do not mix pre-2010 `is` or post-2018 `is2` as contemporaneous with `2011–2016`. Units assumed meters per Zenodo README.
+  - **Task 7 PASS (`13_task7_bed_strength.ipynb`, 36 frames, 39,105 valid traces, 0 failed, 2026-12-30):**
+    - Outline areas: `−2 km = 300.8 km²`, `0 km = 574.3 km²`, `+2 km = 874.5 km²`.
+    - **Primary (`0 km`, `GAP=2.0 µs`, `N_a=12 dB/km`, censored at floor `noise + 6 dB`, `2 km` block bootstrap `B=2000`):** all pooled bands & individual seasons are significantly brighter inside `Rec1-2` (`p = 0.0005` bootstrap floor):
+      - `9.5 MHz (pooled)`: **`+4.32 dB`** (95% CI `[+2.95, +5.67]`, `n=4,810`, `79` blocks, `med_dH=0.1 m`, `med_dNoise=0.0 dB`, cens `32.3%` in / `44.1%` out)
+      - `50 MHz (pooled)`: **`+5.60 dB`** (95% CI `[+4.26, +6.96]`, `n=13,528`, `112` blocks, `med_dH=0.2 m`, `med_dNoise=0.0 dB`, cens `8.6%` in / `10.5%` out)
+      - `2011 (9.5 MHz)`: `+3.68 dB` `[+2.08, +5.45]` (`n=3,097`, `53` blocks, cens `38.3%`/`51.1%`)
+      - `2012 (9.5 MHz)`: `+4.98 dB` `[+2.88, +7.04]` (`n=1,713`, `26` blocks, cens `21.3%`/`32.7%`)
+      - `2014 (50 MHz)`: `+6.02 dB` `[+3.61, +8.47]` (`n=4,908`, `40` blocks, cens `5.3%`/`3.9%`)
+      - `2016 (50 MHz)`: `+5.05 dB` `[+2.94, +6.86]` (`n=3,345`, `28` blocks, cens `11.4%`/`16.3%`)
+      - `2018 (50 MHz)`: `+4.37 dB` `[+1.96, +6.82]` (`n=5,231/5,275`, `43` blocks, cens `9.5%`/`6.7%`)
+    - **Sensitivity checks (all `p = 0.0005`, sign & significance unchanged):**
+      - `N_a ∈ [8, 16] dB/km`: `9.5 MHz` `4.31–4.32 dB`; `50 MHz` `5.60–5.61 dB` (thickness matching cancels attenuation sensitivity).
+      - `GAP=3.0 µs`: `9.5 MHz` `4.34 dB`; `50 MHz` `5.60 dB`.
+      - **Outline gradient (Lindzey 2020):** `9.5 MHz` **`−2 km: +7.51 dB`** `[5.84, 9.11]` (cens `14.8%` in / `40.7%` out) → `0 km: +4.32 dB` → `+2 km: +2.52 dB` `[1.43, 3.64]`. `50 MHz` **`−2 km: +6.72 dB`** `[5.08, 8.22]` → `0 km: +5.60 dB` → `+2 km: +5.04 dB` `[3.71, 6.32]`.
+      - `−6 dB` censoring penalty: `9.5 MHz` `+5.03 dB`; `50 MHz` `+5.72 dB`.
+      - Excl. Task 5 flagged frames (`Data_20141108_04_032`, `Data_20181018_01_010`): `50 MHz` `+5.89 dB` (`+5.88 dB` at `GAP=3.0 µs`).
+    - **Synthetic injection (two-sided `α=0.05`):** `0.00` detection at `δ=0 dB`; `±3 dB`: `56–62%` (`9.5 MHz`), `68–72%` (`50 MHz`); `±6..±12 dB`: `100%` both bands (`80%` power ≈ `±3.5–4.8 dB`).
+    - **Caveat:** Candidate signal only — **not proof of water**. Roughness/specularity, englacial temperature anomalies, aircraft roll/surface scattering, and outside-control reuse (`2018` has 5,275 in vs 3,108 out) remain uncontrolled. Note that brightness CIs overlap across all 5 seasons (`2014` low-stand is numerically highest at `+6.02 dB`).
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
