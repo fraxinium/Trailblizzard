@@ -93,3 +93,16 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - **Synthetic injection (two-sided `α=0.05`):** `0.00` detection at `δ=0 dB`; `±3 dB`: `56–62%` (`9.5 MHz`), `68–72%` (`50 MHz`); `±6..±12 dB`: `100%` both bands (`80%` power ≈ `±3.5–4.8 dB`).
     - **Caveat:** Candidate signal only — **not proof of water**. Roughness/specularity, englacial temperature anomalies, aircraft roll/surface scattering, and outside-control reuse (`2018` has 5,275 in vs 3,108 out) remain uncontrolled. Note that brightness CIs overlap across all 5 seasons (`2014` low-stand is numerically highest at `+6.02 dB`).
   - **Small docs synced:** Updated `PREREGISTRATION.md` (added explicit G0 Conditional Go `Rec1-2` block + proposed physics analysis plan, pending operator approval), `README.md`, `CITATIONS.md`, and `config/recovery.yaml`.
+- **2026-12-30 Gate G2 (10 km box around `Rec1-2`, `14_gate_g2_crossovers.ipynb`, commit `e63b6c2`) — ALL SEASONS `not testable`:**
+  - Total same-band flight intersections: `64` (`42` excluded inside `Rec1-2 + 2 km`, `22` kept outside).
+  - **Map bug spotted:** Joining all traces with the same `flight` ID across gaps outside the 10 km buffer created straight chord artefacts (false diagonal/vertical lines on `g2_crossover_map.png`). Needs splitting each flight into contiguous segments (e.g., break on gap `> 500 m` or `> 10 s`) before any re-run.
+  - **Within-season (`100 m` primary, excl. `Rec1-2 + 2 km`):**
+    - `2011 (9.5 MHz)`: `n_total=2`, `n_both_det=1`, `n_one_sided=1`, `med_signed_db=-1.98`, `med_abs_bed_diff_m=9.9` → **`not testable`** (`l1_pair_fail=False`).
+    - `2012 (9.5 MHz)`: `0` → **`not testable`**.
+    - `2014 (50 MHz)`: `0` → **`not testable`**.
+    - `2016 (50 MHz)`: `0` → **`not testable`**.
+    - `2018 (50 MHz)`: `0` → **`not testable`**.
+  - **Between-season (`100 m` primary — warning signal despite `n < 30`):**
+    - `50 MHz: 2016 - 2014`: `n_total=6`, `n_both_det=4`, `n_one_sided=2`, **`med_signed_db=+6.07 dB`**, `med_abs_bed_diff_m=7.3 m` → **`not testable`**. (At `250 m`: `7/7` both-det, **`+6.78 dB`**, `6.7 m`.)
+    - `9.5 MHz: 2012 - 2011`: `n_total=3`, `n_both_det=1`, `n_one_sided=2`, **`med_signed_db=+4.57 dB`**, `med_abs_bed_diff_m=10.5 m` → **`not testable`**. (At `250 m`: `2` both-det, **`+8.05 dB`**, `18.4 m`.)
+  - **Takeaway:** Under rule `(l2)`, **no season passes yet** (so no pooling in Task 7 yet). Between-season offsets (`+4.6` to `+8.1 dB`) are the same order as Task 7's signal (`+3.7` to `+6.0 dB`), even though bed elevations agree within `~7–18 m`. Widening the G2 crossover query box (e.g., 50–100 km, same DC-8 seasons) with segment-gap splitting is needed to get `≥ 30` real intersections.
