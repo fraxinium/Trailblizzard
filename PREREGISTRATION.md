@@ -64,6 +64,13 @@
 5. **(j) Buffer precedence:** Section 2 buffers (`−2 km` and `+2 km`, around `0 km`) replace those listed in H1 (`0 km`, `2 km`, `5 km`).
 6. **(k) Outstanding items:** Smallest detectable difference remains owed (pending a valid matched/placebo design); hydraulic-potential exploratory check has not yet been run.
 
+#### Gate G2 Crossover Definition *(APPROVED 2026-12-30, before running G2)*
+
+1. **(l) G2 definition:** A crossover uses traces within `100 m` of the intersection, from two different passes, giving one value per intersection (median). Same band only. Power is corrected as in Task 7 (`N_a = 12 dB/km`). Only traces with a detected echo on both passes are used; one-sided detections are counted and reported *(note: counting dropouts shows them, but does not remove the bias from using detected-only echoes)*. Intersections inside `Rec1-2` enlarged by `2 km` are excluded, since the bed there may have changed. Within a season the difference is later minus earlier pass; between seasons it is reported for each season pair. Bias is the median signed difference. Also report median absolute difference and median bed-elevation difference. A group with fewer than `30` intersections is **`not testable`**. A within-season bias above `3 dB` fails that season's reflectivity claim. A between-season bias above `3 dB` forbids comparing those seasons' strengths. Median absolute bed difference above `50 m` fails the picks. `250 m` radius is reported as a sensitivity check only. *(Judgement call acknowledged: applying failure season by season rather than project-wide is looser than the original Section 3 wording, approved because amended matching never compares across seasons.)*
+2. **(l1) Per-flight-pair check:** Within each season, also report the median difference for every flight pair, always in the same order; any pair with at least `30` intersections and an absolute median above `3 dB` fails that season.
+3. **(l2) Pooled-value gating:** Pooled values use only seasons that pass; failed and `not testable` seasons are still reported, labelled.
+4. **Control decision (other lake outlines):** The main result keeps outside controls that fall in other published lake outlines; a second row excludes them.
+
 ## 3. Proposed Gate Thresholds (G0–G7)
 
 | Gate | Go Criterion | No-Go Action |
@@ -94,3 +101,4 @@
 | 2026-12-29 | Deferred autoencoder, 5-detector pipeline, and bulk downloads | Revisit only if physics-based Rec1-2 bed-echo strength comparison gives a reason |
 | 2026-12-30 | **Post-Task-7 Amendment** (after seeing Task 7 results; thresholds unchanged, old results kept) | Code audit flagged cross-season matching in pooled/sensitivity rows, invalid unmatched injection test, dropped unpicked traces, and ignored outside-control reuse in bootstrap; pooled results placed on hold pending amended re-run |
 | 2026-12-30 | **Pre-rerun Addendum (f–k)** (no values changed) | Recorded G2 reflectivity crossover check requirement, code-only settings, independent inside/outside block bootstrap weighting, 2009–2010 & other-lake control checks, Section 2 buffer precedence, and outstanding SDD / hydraulic-potential items |
+| 2026-12-30 | **Rule (l), (l1), (l2) & control decision** (before running G2) | Defined Gate G2 crossover check (`100 m`, `≥ 30` intersections, `3 dB`, `50 m`, `250 m` sensitivity), added per-flight-pair check (`l1`), pooled gating (`l2`), and other-lake control reporting |
