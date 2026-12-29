@@ -1,0 +1,101 @@
+id,human_label,note
+1,good_bed,
+2,unclear,noisier/speckled ~38 us; very faint fine line visible above the red-marked line; ambiguous which is the bed
+3,good_bed,
+4,good_bed,faint white line behind red pick
+5,good_bed,
+6,good_bed,
+7,good_bed,
+8,good_bed,
+9,good_bed,faint/messy line; low contrast (confirmed good_bed)
+10,unclear,IMPORTANT: upper_slanted_multilines (3 parallel slanted lines above; opposite slope from bottom pick); marked unclear due to ambiguity over true bed return
+11,good_bed,
+12,good_bed,
+13,good_bed,
+14,good_bed,low contrast; faint/messy line (confirmed good_bed)
+15,good_bed,
+16,good_bed,double_line (2 white lines; red on upper/first line)
+17,good_bed,
+18,good_bed,
+19,good_bed,multi_line_stack (~5 parallel lines; red on middle brightest)
+20,no_echo,blurry; no visible bed
+21,unclear,very blurry/blotchy speckle; no clear bed
+22,good_bed,
+23,good_bed,faint but distinguishable white line behind red pick
+24,good_bed,red pick on top brightest line; subbed_band_~42.5us (faint streak ~40 us; flat band ~42.5 us)
+25,good_bed,
+26,good_bed,
+27,good_bed,
+28,good_bed,
+29,good_bed,
+30,good_bed,
+31,no_echo,no echo
+32,good_bed,
+33,good_bed,heavy salt-and-pepper speckle; brighter horizontal band behind red pick (confirmed good_bed)
+34,no_echo,no echo
+35,good_bed,
+36,no_echo,no echo
+37,good_bed,
+38,good_bed,
+39,good_bed,faint but distinguishable white line behind red pick
+40,good_bed,
+41,good_bed,
+42,good_bed,faint white line behind red pick
+43,unclear,very very faint line; borderline (left unclear)
+44,good_bed,
+45,unclear,super fine white line behind red pick; only ~1/4 of window length
+46,good_bed,faint_lower_parallel_band (~39 us below main ~37.5 us bed)
+47,no_echo,no echo
+48,bad_pick,IMPORTANT: double_line_red_on_bottom (2 sharp equally white lines ~0.9-1.0 us / ~76-84 m apart; red on lower). Marked bad_pick based on first-returned continuous reflector rule from Lindzey et al. (2020 Sec. 3.3.1 citing Blankenship et al. 2001).
+49,unclear,speckled/messy
+50,good_bed,
+51,good_bed,
+52,good_bed,broad grey diffuse line on red pick (confirmed good_bed)
+53,good_bed,
+54,no_echo,no echo
+55,unclear,unclear
+56,good_bed,
+57,no_echo,no echo
+58,good_bed,
+59,no_echo,no echo
+60,good_bed,
+61,good_bed,
+62,good_bed,
+63,good_bed,confirmed good_bed (heavy speckle; continuous faint band along pick)
+64,good_bed,
+65,good_bed,
+66,good_bed,
+67,good_bed,
+68,good_bed,
+69,good_bed,confirmed good_bed (heavy speckle; faint line on left fades on right)
+70,good_bed,
+71,good_bed,
+72,good_bed,
+73,good_bed,
+74,good_bed,
+75,good_bed,
+76,good_bed,
+77,good_bed,
+78,no_echo,no echo (bright gray haze; bright wedge bottom-left ~41-44 us)
+79,good_bed,
+80,unclear,IMPORTANT: abrupt_step_transition across x=0 — faint thin line below pick on left (~37.5 us); thick bright band on right (~36.5 us); left unclear
+81,good_bed,
+82,bad_pick,IMPORTANT: bad_pick — red pick (~32.0-32.5 us) sits ~2.0-2.5 us (~168-211 m) ABOVE clear continuous bed (~34.5 us at x=0); bright slanted wedge on right (off-nadir clutter/flank); at GAP=2.0 us noise window n1 lands on the true bed
+83,good_bed,
+84,no_echo,no echo; shallow_twtt_~17.5us (y-axis 10-24 us)
+85,no_echo,no echo
+86,good_bed,confirmed good_bed (speckle; slightly patchy right of center)
+87,unclear,~4 parallel lines (~36-41 us); red pick on brightest 3rd line (~38.5-39 us)
+88,no_echo,no echo
+89,good_bed,
+90,good_bed,
+91,good_bed,
+92,good_bed,broad_grey_band_above_pick (~34-36 us above bright crisp ~36.5 us bed); kept good_bed
+93,no_echo,no echo (pure speckle)
+94,no_echo,no echo; shallow_twtt_~16.5-17us (y-axis 10-24 us); abrupt black cutoff ~22.5 us
+95,good_bed,
+96,unclear,confirmed unclear (heavy speckle; faint broken band)
+97,good_bed,
+98,good_bed,
+99,good_bed,
+100,good_bed,
