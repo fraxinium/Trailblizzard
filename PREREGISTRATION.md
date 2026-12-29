@@ -55,6 +55,15 @@
 
 *Hold:* Do not quote pooled Task 7 numbers (`+4.32` / `+5.60 dB`), sensitivity table, or injection detection limit until the amended Task 7 notebook is re-run with saved outputs. Old results are retained in `NOTES.md` for auditability. Do **not** re-run yet.
 
+#### Addendum *(ADDED 2026-12-30, before re-run; no values changed)*
+
+1. **(f) Gate G2 reflectivity crossover check:** Run the G2 reflectivity crossover check, within and between seasons, before quoting any reflectivity result. (If crossover bias exceeds `3 dB`, drop reflectivity claims per Gate G2.)
+2. **(g) Code-only settings recorded:** Caliper `150 m` (ice thickness) and `3 dB` (near-surface noise); `2 km` blocks; `B = 2000` bootstrap resamples; near-surface window `2–4 µs` below surface; headline attenuation rate `N_a = 12 dB/km`; missing echo assigned `noise + 6 dB` (detection-limit value, averaged as if measured).
+3. **(h) Two-sided block bootstrap weighting:** Resample inside and outside blocks independently, weighting each matched pair by the product of its two block counts.
+4. **(i) Frame & control coverage checks:** Report whether `2009–2010` frames exist near `Rec1-2`, and how many outside controls fall inside other published lake outlines.
+5. **(j) Buffer precedence:** Section 2 buffers (`−2 km` and `+2 km`, around `0 km`) replace those listed in H1 (`0 km`, `2 km`, `5 km`).
+6. **(k) Outstanding items:** Smallest detectable difference remains owed (pending a valid matched/placebo design); hydraulic-potential exploratory check has not yet been run.
+
 ## 3. Proposed Gate Thresholds (G0–G7)
 
 | Gate | Go Criterion | No-Go Action |
@@ -84,3 +93,4 @@
 | 2026-12-29 | **Gate G0 Conditional Go:** narrowed H1 scope to **Rec1-2 case study** (`Rec2` bed hidden by haze; `RecN2` very faint / supporting only; 3+ usable lakes not met; outside echo presence 65% vs 70% target) | Lake-outline audit (`04–08`) supersedes hand-drawn AOI (`430 frames / 21,294 km`); 191 frames near outlines, 86 frames / 1,490 unique km / 115 crossovers / 2.33 GB within 10 km of SF2018 lakes |
 | 2026-12-29 | Deferred autoencoder, 5-detector pipeline, and bulk downloads | Revisit only if physics-based Rec1-2 bed-echo strength comparison gives a reason |
 | 2026-12-30 | **Post-Task-7 Amendment** (after seeing Task 7 results; thresholds unchanged, old results kept) | Code audit flagged cross-season matching in pooled/sensitivity rows, invalid unmatched injection test, dropped unpicked traces, and ignored outside-control reuse in bootstrap; pooled results placed on hold pending amended re-run |
+| 2026-12-30 | **Pre-rerun Addendum (f–k)** (no values changed) | Recorded G2 reflectivity crossover check requirement, code-only settings, independent inside/outside block bootstrap weighting, 2009–2010 & other-lake control checks, Section 2 buffer precedence, and outstanding SDD / hydraulic-potential items |
