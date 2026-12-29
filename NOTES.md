@@ -54,15 +54,15 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `W=0.25 µs` pick-count dip (`17,834` at `GAP=2.0` → `17,436` at `GAP=3.0`, vs fixed `18,338` at `W=0.50` / `1.00`) is caused by the `b - a < 3` sample-count guard in `peak()` (`2 * W = 0.50 µs` can fall to 2 samples depending on `twtt` spacing/phase). Primary `W=0.50 µs` is unaffected (`18,338` in / `20,775` out across all `GAP`).
       - Non-overlap guard `assert gap > 2 * w` locked into Task 4 preregistration and future notebooks.
   - **Task 4 APPROVED & FROZEN (2026-12-29):** Core physics analysis plan + both Lindzey et al. (2020) additions (`−2 km`/`+2 km` outline sensitivity; hydraulic potential exploratory check) locked in `PREREGISTRATION.md` before any bed-strength result.
-  - **Task 5 Blind Hand-Check — human labels COMPLETE (2026-12-29, 100/100 traces):**
-    - Final tally: **`74 good_bed` | `14 no_echo` | `10 unclear` | `2 bad_pick`**.
-    - *Key QA/physics findings for Task 7:*
-      - **`#48` (`50 MHz | inside`, `bad_pick`):** double line ~0.9–1.0 µs (~76–84 m) apart; red pick sits on **lower** line instead of first continuous reflector (Lindzey et al., 2020, Sec. 3.3.1 / Blankenship et al., 2001).
-      - **`#82` (`9.5 MHz | outside`, `bad_pick`):** pick sits ~2.0–2.5 µs (~168–211 m) **above** clear continuous bed (off-nadir clutter/flank); at `GAP=2.0 µs`, noise window `n1` lands on the true bed.
-      - **Sub-bed parallel bands / multi-line stacks** (`#10`, `#16`, `#19`, `#24`, `#46`, `#87`): directly motivates checking `GAP=3.0 µs` alongside `GAP=2.0 µs` in Task 7.
-      - **Shallow haze/no-echo picks** (`#84` `50 MHz | outside` ~17.5 µs, `#94` `9.5 MHz | outside` ~16.5–17 µs with abrupt black cutoff ~22.5 µs): reinforces thickness matching & shallow-pick flagging.
-      - **Abrupt step transition** (`#80` `9.5 MHz | inside`).
-    - *Remaining check:* compare the 100 `human_label` entries against `handcheck_100_key_DO_NOT_PEEK.csv` on Colab Drive to record exact auto-vs-human disagreement rate.
+  - **Task 5 PASS — Blind Hand-Check vs 6.0 dB Detector (2026-12-29, 100/100 traces):**
+    - Final human tally: **`74 good_bed` | `14 no_echo` | `10 unclear` | `2 bad_pick`**. (Saved in `results/task5_blind_handcheck_100.csv` and `results/task5_blind_handcheck_100_notes.md`.)
+    - **Agreement vs `handcheck_100_key_DO_NOT_PEEK.csv` (`W=0.5 µs, GAP=2.0 µs, THR=6.0 dB`, exact `100/100` align, `0.0` `twtt_s` diff):**
+      - `echo_seen=True` (`n=50`): `48 good_bed` (**`96.0%` precision**), **`0 no_echo` (`0.0%` FP)**, `1 unclear` (`#87`), `1 bad_pick` (`#48`). By band: `9.5 MHz` `24/24 (100%)`, `50 MHz` `24/26 (92.3%)`.
+      - `echo_seen=False` (`n=50`): `26 good_bed` (`52.0%`), `14 no_echo` (`28.0%`), `9 unclear` (`18.0%`), `1 bad_pick` (`#82`). Median `excess_db` for missed `good_bed` = `3.71 dB` (range `−0.70` to `+5.99 dB`).
+      - Clear-cut (`good_bed` vs `no_echo`, `n=88`): `TP=48, TN=14, FP=0, FN=26` → **`70.5%` agreement**, **`100.0%` specificity**, **`64.9%` sensitivity**, **Cohen's $\kappa = 0.370$**.
+      - *(Stratified 50/50 sample on `echo_seen` across `band × where` — QC rates, not dataset-wide prevalence.)*
+    - *Blind notes validated exact edge cases:* `#82` (`excess_db=−1.15, false_db=+4.77` — `n1` hits bed), `#16` (`−0.10, +4.41` — double line hits `n1`), `#19` (`+2.70, +3.06` — 5-line stack spills into `n1`), `#46` (`false_db=+7.37`), `#87` (`+10.03, false_db=+8.05`), `#24` (`false_db=−6.74` — `n2` hits `~42.5 µs` band), `#39` (`5.993 dB`).
+    - *Two frame clusters flagged for Task 7:* `Data_20181018_01_010` (`2018, 50 MHz`: `6/14` `no_echo`, `0/7` `good_bed`; `2018` has `8/18=44.4%` `no_echo`) and `Data_20141108_04_032` (`2014, 50 MHz`: holds both `echo_seen=True` non-`good_bed` `#48` & `#87`, plus `#24` & `#39`).
   - **Task 6 PASS (`12_task6_rec1_2_height_series.ipynb`, Zenodo `18354195`, 2026-12-29):**
     - `Rec1-2` files exist only in `lake outlines.zip` (`Rec1-2.csv`, 51 lines) and `long-term elevation changes of lakes.zip` (`Rec1-2_is_dz.dat`, `Rec1-2_atm_dz.dat`, `Rec1-2_is2_dz.dat`; comma-separated `[year, dz]`). `crossover analysis.zip` and `repeat-track analysis.zip` have **no `Rec1-2` files**.
     - **ATM (`atm`, 5 pts, 2011.82–2018.80)** hits all 5 radar seasons within `≤ 0.03 yr` (`within_1yr = True` for every season):
