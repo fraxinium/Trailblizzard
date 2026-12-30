@@ -1,4 +1,4 @@
-# Trailblizzard — Case Study Report: Subglacial Lake `Rec1-2` (Recovery Glacier, East Antarctica)
+# Trailblizz — Case Study Report: Subglacial Lake `Rec1-2` (Recovery Glacier, East Antarctica)
 
 **Date:** 2026-12-30  
 **Repository:** `fraxinium/Trailblizzard` (results baseline commit: `0ae9e7b`)  
