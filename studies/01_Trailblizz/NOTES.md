@@ -1,4 +1,4 @@
-# Lab Notes
+# Auxiliary Notebook
 
 Log API differences, unexpected data quirks, Gate outcomes, and environment changes here.
 
