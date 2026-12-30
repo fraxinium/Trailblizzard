@@ -161,3 +161,12 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - **Notable fake-lake extremes (non-lake patches):** `FAKE_017` (`dx=−75, dy=+100 km`) reached **`+7.52 dB` (`2018`)** and **`+5.64 dB` (`2011`)** — same unmapped location bright in two bands/years; `FAKE_011` `−6.83 dB` (`2012`); `FAKE_024` `−6.13 dB` (`2011`); `FAKE_013` `+5.63 dB` (`2011`).
   - **Caveat:** Blue qualifying polygons on the `25 km` grid partially overlap and cluster on the denser western flight lines, so effective independent sample size is smaller than nominal `N_qual`.
   - **Bottom line:** Real `Rec1-2` **cannot** be said to stand out from non-lake bed on this test (`all 5 seasons not testable`). At `9.5 MHz` (`2011, 2012`) and `2018` (`50 MHz`), `±5` to `±7.5 dB` differences occur over ordinary non-lake bed; `2014` and `2016` fake medians are tight (`±0.8 dB` IQR, max `1.34 dB`), but with only `N=3` and `N=2` placebos they remain unproven.
+- **2026-12-30 Notebook 15 Positive Control (`15_placebo_fake_lakes.ipynb`, commit `f530c29`) — PASS:**
+  - Ran real `Rec1-2` through notebook 15's exact extraction & matching code (`221` frames, `0` failed, `349,085` picked non-lake traces incl. `real_box` outside controls).
+  - Matched counts and `Δ` matched amended Task 7 **identically** (within `≤ 0.005 dB` rounding in every season):
+    - `2011`: `n=3097` (exp `3097`) | `nb15=+3.677 dB` (`task7=+3.68`) → **`PASS`**
+    - `2012`: `n=1713` (exp `1713`) | `nb15=+4.975 dB` (`task7=+4.98`) → **`PASS`**
+    - `2014`: `n=4908` (exp `4908`) | `nb15=+6.018 dB` (`task7=+6.02`) → **`PASS`**
+    - `2016`: `n=3345` (exp `3345`) | `nb15=+5.052 dB` (`task7=+5.05`) → **`PASS`**
+    - `2018`: `n=5231` (exp `5231`) | `nb15=+4.373 dB` (`task7=+4.37`) → **`PASS`**
+  - Placebo summary table and Top-10 `|fake ΔP|` table are **100% unchanged**. Pipeline equivalence between `13` and `15` is verified.
