@@ -170,3 +170,10 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - `2016`: `n=3345` (exp `3345`) | `nb15=+5.052 dB` (`task7=+5.05`) → **`PASS`**
     - `2018`: `n=5231` (exp `5231`) | `nb15=+4.373 dB` (`task7=+4.37`) → **`PASS`**
   - Placebo summary table and Top-10 `|fake ΔP|` table are **100% unchanged**. Pipeline equivalence between `13` and `15` is verified.
+- **2026-12-30 Placebo Non-Overlapping Counts (rule committed `24acd6e`) — descriptive only, no verdict changed:**
+  - `2011`: `N=18`, **`separate=9`** | `|Δ| ≥ |real|`: `4`, **`separate=3`**
+  - `2012`: `N=4`, **`separate=2`** | `|Δ| ≥ |real|`: `1`, **`separate=1`**
+  - `2014`: `N=3`, **`separate=3`** | `|Δ| ≥ |real|`: `0`, **`separate=0`**
+  - `2016`: `N=2`, **`separate=1`** | `|Δ| ≥ |real|`: `0`, **`separate=0`**
+  - `2018`: `N=4`, **`separate=2`** | `|Δ| ≥ |real|`: `1`, **`separate=1`**
+  - *Note:* Non-overlapping outlines can still share outside controls via their `10 km` boxes, so these are **optimistic** counts of independence. All 5 seasons remain **`not testable`**. In `2011`, `3` of the `9` separate fake lakes still reach or exceed `Rec1-2`'s `+3.68 dB`.
