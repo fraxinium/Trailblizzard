@@ -3,7 +3,7 @@
 **Date:** 2026-12-30  
 **Repository:** `fraxinium/Trailblizzard` (results baseline commit: `0ae9e7b`)  
 **Target:** Active subglacial lake **`Rec1-2`** (`EPSG:3031`, area `574.3 km²`; `−2 km = 300.8 km²`, `+2 km = 874.5 km²`). Outline from Zenodo `18354195` (Feng et al., 2026); per H1, the outline is **not** treated as contemporaneous ground truth for `2011–2014` radar.  
-**Data:** Operation IceBridge / CReSIS DC-8 radar (`xopr==0.7.0`, `ds.Data` linear `float32` echo power) across five analysed seasons: narrowband `9.5 MHz` (`2011`, `2012`; `193.9 MHz` centre) and wideband `50 MHz` (`2014`, `2016`, `2018`; `190 MHz` centre), plus surface-height time series from Zenodo `18354195`.  
+**Data:** Operation IceBridge / CReSIS DC-8 radar (`xopr==0.7.0`, `ds.Data` linear `float32` echo power) across five analysed seasons: narrowband `9.5 MHz` bandwidth (`193.9 MHz` centre; `2011`, `2012`) and wideband `50 MHz` bandwidth (`190 MHz` centre; `2014`, `2016`, `2018`), plus surface-height time series from Zenodo `18354195` (v3, Open; supersedes v1 Restricted `15494993`).  
 **Scope:** Gate G0 Conditional Go narrowed the project to a single-lake, physics-based case study of `Rec1-2` (`Rec2` set aside; `RecN2` supporting only). Deferred work (autoencoder, 5-detector pipeline, bulk downloads) was not started.
 
 ---
@@ -113,7 +113,7 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
 
 *\*Largest non-overlapping outline set chosen without looking at dB values (rule `24acd6e`). Non-overlapping outlines can still share outside controls via their `10 km` boxes, so these counts are optimistic.*
 
-- **Notable non-lake extremes:** `FAKE_017` (`dx=−75, dy=+100 km`) reached **`+7.52 dB` (`2018`)** and **`+5.64 dB` (`2011`)**—the same unmapped location bright in two bands/years. `FAKE_013` reached `+5.63 dB` (`2011`). By contrast, `FAKE_011` (`−6.83 dB`, `2012`) and `FAKE_024` (`−6.13 dB`, `2011`) are **dimmer** outliers counted toward `p_abs` only because the test is two-sided; in `2012`, no fake lake was brighter than `Rec1-2`.
+- **Notable non-lake extremes:** `FAKE_017` (`dx=−75, dy=+100 km`) reached **`+7.52 dB` (`2018`)** and **`+5.64 dB` (`2011`)**—the same unmapped location bright in two bands/years. No known named lake or published radar anomaly sits directly there (`Slessor1` is `~80–98 km` east-northeast; overlap with Wilson 2025 / Livingstone 2022 / `RecN1–14` shapefiles `[unverified]`). `FAKE_013` reached `+5.63 dB` (`2011`). By contrast, `FAKE_011` (`−6.83 dB`, `2012`) and `FAKE_024` (`−6.13 dB`, `2011`) are **dimmer** outliers counted toward `p_abs` only because the test is two-sided; in `2012`, no fake lake was brighter than `Rec1-2`.
 - **Grid-widening decision:** Not recommended (`2011` would require ~99 qualifying placebos *assuming zero new exceedances* to reach `p = 0.05`). No thresholds were lowered.
 
 ---
@@ -128,19 +128,22 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
 - **Unchecked minor loose ends:**
   - `2009–2010` frame availability near `Rec1-2` (addendum `i`).
   - Direct verification of the Zenodo `18354195` README units/columns for Task 6.
-  - Literature check of **Humbert et al. (2018)** and **Fricker et al. (2014)** for prior radar imagery over `Rec1`.
+  - Literature overlap check completed (`Pre-Freeze Review.md`, 2026-12-30); remaining `[unverified]` PDF details are Humbert et al. (2018) `R1` radargram specifics, Fricker et al. (2014) `Fig. 5` panel-to-lake labels, and GIS overlap of `FAKE_017` with Wilson (2025) / Livingstone (2022) / `RecN1–14` shapefiles.
   - Saved Colab outputs live in Google Drive and `NOTES.md`, not yet embedded inside notebooks `13–15`.
 
 ---
 
 ## 6. Context & References
 
-- **Feng et al. (2026)**, *Analysis of long-term dynamic changes of subglacial lakes in the Recovery Ice Stream, Antarctica*, *The Cryosphere* 20, 2417 (`10.5194/tc-20-2417-2026`) — lake outlines and height series (`Rec1-2`, Zenodo `18354195`).
-- **Humbert et al. (2018)**, *Missing Evidence of Widespread Subglacial Lakes at Recovery Glacier, Antarctica*, *JGR: Earth Surface* (`10.1029/2017JF004591`) — prior Recovery radar study.
-- **Diez et al. (2019)**, *Patchy Lakes and Topographic Origin for Fast Flow in the Recovery Glacier System, East Antarctica*, *JGR: Earth Surface* (`10.1029/2018JF004799`) — patchy water hypothesis.
-- **Lindzey et al. (2020)** — active-lake outline misfit & hydraulic-potential context motivating the `−2 km / +2 km` outline buffer check.
-- **Hills et al. (2024)** — reported *weaker* bed echoes over active subglacial lakes at Whillans (different observable, frequency, and glaciological setting), so a brighter `Rec1-2` bed echo does not contradict those findings and is not on its own evidence of water.
-- **Siegfried & Fricker (2018)** (`SF2018`) & **Fricker et al. (2014)** — active-lake inventory and IceBridge context over Recovery.
+**Scope vs. prior work:** **Fricker et al. (2014)** already inspected three IceBridge radar profiles (`2011–2012`) crossing `Rec1` and reported `2–3 km` brighter, flatter bed segments. No exact prior match was found for a multi-season (`2011–2018`) thickness- and noise-matched, censored (`noise + 6 dB`), block-bootstrapped, G2 crossover-checked, and placebo-tested bed-echo strength test of **`Rec1-2`** specifically.
+
+- **Feng et al. (2026)**, *The Cryosphere* 20(4), 2417–2437 (`10.5194/tc-20-2417-2026`) — splits `Rec1` into `Rec1-1` / `Rec1-2`; uses IceBridge **ATM** (`ILATM2`), ICESat, and ICESat-2 altimetry (not radar reflectivity). Dataset: Zenodo **`10.5281/zenodo.18354195`** (v3, Open; supersedes v1 Restricted `15494993`).
+- **Fricker et al. (2014)**, *Journal of Glaciology* 60(223), 1015–1030 (`10.3189/2014JoG14J063`) — three `2011–2012` IceBridge radar profiles crossing `Rec1` (`2–3 km` brighter, flatter bed segments; `Fig. 5` panel-to-lake mapping `[unverified]`).
+- **Humbert et al. (2018)**, *JGR: Earth Surface* 123, 2802–2826 (`10.1029/2017JF004591`) — Recovery AWI RES study (`LA`–`LD`, `R8`; maps `R1`/`R7`/`R10` altimetry sites; `R1` radargram specifics `[unverified]`).
+- **Diez et al. (2019)**, *JGR: Earth Surface* 124(2), 287–304 (`10.1029/2018JF004799`) — patchy water hypothesis (upstream Recovery Lakes A–D, `150 MHz` PASIN).
+- **Lindzey et al. (2020)**, *The Cryosphere* 14, 2217–2233 (`10.5194/tc-14-2217-2020`) — David Glacier outline misfit & hydraulic-potential context motivating the `−2 km / +2 km` outline buffer check.
+- **Hills et al. (2024)**, *GRL* 51(13), e2024GL109248 (`10.1029/2024GL109248`) — reported `−10.4 dB` mean relative reflectivity over Whillans active lakes using **MCoRDS4 (`150–450 MHz`, `f_c = 300 MHz`, Basler BT-67)** (different observable, frequency, and setting), so a brighter `Rec1-2` bed echo does not contradict those findings and is not on its own evidence of water.
+- **Siegfried & Fricker (2018)** (`SF2018`), *Annals of Glaciology* 59(76pt1), 42–55 (`10.1017/aog.2017.36`) — active-lake inventory (notes no new CryoSat-2 height-change anomalies over `Rec1`).
 
 ---
 
