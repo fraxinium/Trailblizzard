@@ -170,6 +170,14 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - `2016`: `n=3345` (exp `3345`) | `nb15=+5.052 dB` (`task7=+5.05`) → **`PASS`**
     - `2018`: `n=5231` (exp `5231`) | `nb15=+4.373 dB` (`task7=+4.37`) → **`PASS`**
   - Placebo summary table and Top-10 `|fake ΔP|` table are **100% unchanged**. Pipeline equivalence between `13` and `15` is verified.
+- **2026-12-30 Non-overlapping placebo count (`24acd6e` rule):**
+  - `2011`: `N=18`, `separate=9` | `|Δ| ≥ |real|`: `4` (`separate=3`)
+  - `2012`: `N=4`, `separate=2` | `|Δ| ≥ |real|`: `1` (`separate=1`)
+  - `2014`: `N=3`, `separate=3` | `|Δ| ≥ |real|`: `0` (`separate=0`)
+  - `2016`: `N=2`, `separate=1` | `|Δ| ≥ |real|`: `0` (`separate=0`)
+  - `2018`: `N=4`, `separate=2` | `|Δ| ≥ |real|`: `1` (`separate=1`)
+  - *(Note: "separate" means outlines do not intersect; they can still share outside controls via their `10 km` boxes, so this is an optimistic count. Positive control verifies notebook 15 matches Task 7 **on the real lake** only.)*
+  - **Summary verdict:** Placebo (notebook 15): not testable in all seasons. N = 18, 4, 3, 2, 4; largest non-overlapping sets = 9, 2, 3, 1, 2; required 19. Positive control passed. G2 within-season also not testable. Within-season differences are uncalibrated candidates; Rec1-2 has not been shown to differ from ordinary ice. Task 8 not started, because its entry condition is not met. Injection test still owed.
 - **2026-12-30 Placebo Non-Overlapping Counts (rule committed `24acd6e`) — descriptive only, no verdict changed:**
   - `2011`: `N=18`, **`separate=9`** | `|Δ| ≥ |real|`: `4`, **`separate=3`**
   - `2012`: `N=4`, **`separate=2`** | `|Δ| ≥ |real|`: `1`, **`separate=1`**
