@@ -1,6 +1,6 @@
 # Trailblizz — Case Study Report: Subglacial Lake `Rec1-2` (Recovery Glacier, East Antarctica)
 
-**Date:** 2026-12-30  
+**Start date:** 2026-12-28 | **End date:** 2026-12-31 (report written 2026-12-30)  
 **Repository:** `fraxinium/Trailblizzard` (results baseline commit: `0ae9e7b`)  
 **Target:** Active subglacial lake **`Rec1-2`** (`EPSG:3031`, area `574.3 km²`; `−2 km = 300.8 km²`, `+2 km = 874.5 km²`). Outline from Zenodo `18354195` (Feng et al., 2026); per H1, the outline is **not** treated as contemporaneous ground truth for `2011–2014` radar.  
 **Data:** Operation IceBridge / CReSIS DC-8 radar (`xopr==0.7.0`, `ds.Data` linear `float32` echo power) across five analysed seasons: narrowband `9.5 MHz` bandwidth (`193.9 MHz` centre; `2011`, `2012`) and wideband `50 MHz` bandwidth (`190 MHz` centre; `2014`, `2016`, `2018`), plus surface-height time series from Zenodo `18354195` (v3, Open; supersedes v1 Restricted `15494993`).  

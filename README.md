@@ -1,4 +1,4 @@
-# Trailblizzard
+# Trailblizzard ❄️
 
 Umbrella research hub for preregistered, physics-based polar and cryosphere studies, covering Antarctic subglacial lakes and basal bed properties, and related questions across multiple data sources and methods.
 
@@ -8,9 +8,9 @@ Each investigation lives in its own isolated subfolder under **`studies/`** whil
 
 ## Studies Index
 
-| Study | Name | Region / Target | Status | Entry Doc |
+| Study | Code Name | Region / Target | Status | Entry Doc |
 |---|---|---|---|---|
-| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Frozen (`v1.0-rec1-2`)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
+| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Complete (untagged)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
 
 ---
 
