@@ -1,4 +1,4 @@
-# Preregistration: Trailblizzard — Recovery Glacier Discovery Pipeline (v3 Hybrid)
+# Preregistration: Trailblizz
 
 **Status:** G0 Conditional Go (2026-12-29) — narrowed to **Rec1-2 case study**; **Task 4 Physics Analysis Plan APPROVED & FROZEN (2026-12-29)** prior to any bed-strength result  
 **Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
