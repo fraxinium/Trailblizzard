@@ -1,0 +1,139 @@
+# Trailblizzard — Case Study Report: Subglacial Lake `Rec1-2` (Recovery Glacier, East Antarctica)
+
+**Date:** 2026-12-30  
+**Repository:** `fraxinium/Trailblizzard` (results baseline commit: `0ae9e7b`)  
+**Target:** Active subglacial lake **`Rec1-2`** (`EPSG:3031`, area `574.3 km²`; `−2 km = 300.8 km²`, `+2 km = 874.5 km²`)  
+**Data:** Operation IceBridge / CReSIS DC-8 radar (`xopr==0.7.0`, `ds.Data` linear `float32` echo power) across five seasons: narrowband `9.5 MHz` (`2011`, `2012`) and wideband `50 MHz` (`2014`, `2016`, `2018`), plus surface-height time series from Zenodo `18354195`.  
+**Scope:** Gate G0 Conditional Go narrowed the project to a single-lake, physics-based case study of `Rec1-2` (`Rec2` set aside; `RecN2` supporting only). Deferred work (autoencoder, 5-detector pipeline, bulk downloads) was not started.
+
+---
+
+## Executive Verdict
+
+**`Rec1-2` shows a brighter radar bed echo than thickness- and noise-matched surrounding ice in the point estimates of all five seasons (`+3.68` to `+6.02 dB`), with `2018`'s 95% confidence interval crossing zero (`null`). However, this project cannot claim subglacial water—nor even that `Rec1-2` is unusually bright compared with ordinary non-lake bed.**
+
+- **Gate G2 (calibration):** **Not testable** within any single season (`n < 30` crossovers). Between-season crossovers reveal large offsets (`+12.12 dB` between `2012` and `2011`; `+4.31` to `+5.95 dB` involving `2018`), confirming cross-season power comparisons are invalid.
+- **Amended Task 7 (matched bed echo strength):** 4 of 5 seasons are statistically brighter (`2011`, `2012`, `2014`, `2016`), and **`2018` is `null`**. All 5 seasons show a monotonic outline gradient (`−2 km > 0 km > +2 km`).
+- **Fake-lake placebo test:** **Not testable** in all 5 seasons (`N = 18, 4, 3, 2, 4`; largest non-overlapping sets `= 9, 2, 3, 1, 2`; required `N ≥ 19`). The real-lake positive control **passed** in every season, confirming pipeline equivalence between notebooks `13` and `15` on `Rec1-2`.
+- **Task 8 (abruptness, slope, roll, hydraulic potential):** **Not started** (entry condition not met).
+- **Valid matched injection test:** **Skipped** by operator decision after both G2 and placebo returned `not testable`.
+
+Every reported difference below is an **uncalibrated candidate**, never a proven detection of water.
+
+---
+
+## 1. Data, Setup & Pre-Strength Checks
+
+| Step / Notebook | Result | Key Numbers & Notes |
+|---|---|---|
+| **G0 Audit (`04–08`)** | Conditional Go | `Rec1-2` echo presence at picked points: **`76%` inside / `65%` outside** (threshold `70%`). Original aim of 3+ usable lakes not met. |
+| **Task 2 (`09`) — Reproduction** | **PASS** | `36` frames within `10 km` (`2011`: 9, `2012`: 7, `2014`: 7, `2016`: 7, `2018`: 6). Reproduced G0 within `±0.5 pp` (`75.6%` in / `65.0%` out). Confirmed `ds.Data` is linear `float32` radar echo power (`10 * log10` exact). |
+| **Task 3 (`10`) — Threshold & Window Sensitivity** | **PASS** | Primary locked at `THR = 6.0 dB`, `W = 0.50 µs`, `GAP = 2.0 µs`, with `assert gap > 2 * w`. `3 / 6 / 10 dB` all preserve the inside–outside gap (`+3.1` to `+13.7 pp`). Outside false-alarm rate is consistently `~2.5–3×` higher than inside. |
+| **Task 5 (`11`) — Hand-Check (`100` traces)** | **PASS** *(caveats)* | Human labels: `74 good_bed`, `14 no_echo`, `10 unclear`, `2 bad_pick`. `echo_seen=True` precision **`96.0%`** (`48/50`, `0` `no_echo`); clear-cut `κ = 0.370`. **Caveats:** thumbnails displayed inside/outside labels (not fully blind), and `64.9%` sensitivity is not population-level (50/50 stratified sampling on `echo_seen`). Flagged `Data_20181018_01_010` and `Data_20141108_04_032`. |
+| **Task 6 (`12`) — Height Series (Zenodo `18354195`)** | **PASS** *(units unverified)* | ATM (`5` pts, `2011.82–2018.80`) aligns within `≤ 0.03 yr` of every radar season: `2011` (`3.93`), `2012` (`3.48`, lowering), `2014` (`2.32`, ATM low-stand), `2016` (`2.45`), `2018` (`2.85`, refill). ICESat ends `2009.76` (pre-radar); ICESat-2 starts `2018.79` (overlaps `2018` only, `~0.26` offset below ATM). |
+
+---
+
+## 2. Gate G2 — Reflectivity & Bed-Elevation Crossovers (`14_gate_g2_crossovers.ipynb`)
+
+**Query:** `50 km` box around `Rec1-2` (`94` frames, `11` flights, `180,099` traces; `36,195` unpicked = `20.1%`; `0` failed). Same-band, contiguous `500 m` segments; intersections inside `Rec1-2 + 2 km` excluded (`38` excluded, `117` kept). Primary radius `100 m` (`≥ 30` both-detected intersections required; `|bias| ≤ 3 dB`, `|bed diff| ≤ 50 m`). Vertical datum confirmed identical across all five seasons: WGS84 `height_above_reference_ellipsoid` (`m`).
+
+### Within-Season (`100 m` primary)
+
+| Season (Band) | `n_total` | `n_both_det` | `n_one_sided` | `n_lost_unpicked` | Med. Angle | Med. Signed (dB) | Med. Abs. Bed Diff (m) | Status (`l1` fail?) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `2011 (9.5 MHz)` | 15 | 11 | 1 | 3 | `50.6°` | `−0.64` | `14.1` | **`not testable`** (`False`) |
+| `2012 (9.5 MHz)` | 0 | 0 | 0 | 0 | — | — | — | **`not testable`** (`False`) |
+| `2014 (50 MHz)` | 2 | 2 | 0 | 0 | `56.8°` | `+0.42` | `5.1` | **`not testable`** (`False`) |
+| `2016 (50 MHz)` | 0 | 0 | 0 | 0 | — | — | — | **`not testable`** (`False`) |
+| `2018 (50 MHz)` | 0 | 0 | 0 | 0 | — | — | — | **`not testable`** (`False`) |
+
+All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Under rule `(l2)`, **no seasons may be pooled**.
+
+### Between-Season (`100 m` primary; `250 m` sensitivity noted)
+
+| Pair (Band) | `n_both_det` | Med. Angle | Med. Signed (dB) | Med. Abs. Bed Diff (m) | Status | `250 m` Sensitivity |
+|---|---:|---:|---:|---:|---|---|
+| `2016 − 2014 (50 MHz)` | 32 | **`0.7°`** | `+2.25` | `6.0` | **`pass`** *(nearly parallel tracks)* | `n=35`, `+2.51 dB`, `5.7 m` |
+| `2018 − 2014 (50 MHz)` | 11 | `61.6°` | **`+5.95`** | `14.3` | `not testable` | `n=12`, `+4.20 dB` |
+| `2018 − 2016 (50 MHz)` | 10 | `50.8°` | **`+4.31`** | `16.9` | `not testable` | `n=11`, `+3.43 dB` |
+| `2012 − 2011 (9.5 MHz)` | 11 | `54.2°` | **`+12.12`** | `23.7` | `not testable` | `n=13`, `+11.38 dB` |
+
+**Implication:** Even where picks agree to `~6–24 m`, cross-season power offsets reach **`+4.3` to `+12.1 dB`**—the same size as or larger than the `Rec1-2` signal. Do not compare raw power across seasons.
+
+---
+
+## 3. Amended Task 7 — Matched Bed Echo Strength (`13_task7_bed_strength.ipynb`, `1df2415`)
+
+**Setup:** `36` frames (`46,527` total traces, `0` failed). Within-season matching on ice thickness (`150 m` caliper) and near-surface noise (`3 dB` caliper, `2–4 µs` below surface), `GAP = 2.0 µs`, `THR = 6.0 dB`, `N_a = 12 dB/km`, missing echoes censored at `noise + 6 dB`. Uncertainty via two-sided `2 km` block bootstrap (`B = 2000`) resampling inside and outside blocks independently (self-test `4.0 → 4.0 dB` passed). **No pooled rows** per rule `(l2)`.
+
+### Primary Comparison (`0 km` outline, main row keeps other-lake controls)
+
+| Season (Band) | `n_matched` | `uniq_out` | `max_reuse` | Blocks (in/out) | Cens. (in/out) | `ΔP` (dB) | 95% CI (dB) | `p` (2-sided) | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `2011 (9.5 MHz)` | 3,097 | 1,252 | 28 | `53 / 59` | `38.3% / 51.1%` | **`+3.68`** | `[+1.36, +6.06]` | `0.001` | `sig` |
+| `2012 (9.5 MHz)` | 1,713 | 471 | 73 | `26 / 27` | `21.3% / 32.7%` | **`+4.98`** | `[+1.33, +8.10]` | `0.009` | `sig` |
+| `2014 (50 MHz)` | 4,908 | 1,431 | 69 | `40 / 43` | `5.3% / 3.9%` | **`+6.02`** | `[+2.08, +9.97]` | `0.002` | `sig` |
+| `2016 (50 MHz)` | 3,345 | 728 | **193** | `28 / 28` | `11.4% / 16.3%` | **`+5.05`** | `[+1.41, +7.78]` | `0.014` | `sig` |
+| **`2018 (50 MHz)`** | 5,231 | 1,074 | **109** | `43 / 23` | `9.5% / 6.7%` | **`+4.37`** | `[−0.29, +8.85]` | `0.056` | **`null`** |
+
+- **Other-lake controls (`10 km` box):** Only `69 / 20,767` (`0.33%`) picked outside traces fell in another outline (all `2011 Rec1-1`). Excluding them shifts `2011` by `−0.01 dB` and all other seasons by `0.00 dB`.
+- **Asymmetric unpicked dropout:** Outside traces dropped far more often than inside (`2011`: `20.2%` vs `8.3%`; `2012`: `30.3%` vs `1.1%`; `2014`: `17.6%` vs `0.4%`; `2016`: `27.1%` vs `2.4%`; `2018`: `33.8%` vs `5.8%`).
+- **Sensitivity checks:** Varying `N_a ∈ {8, 16} dB/km`, `GAP = 3.0 µs`, `THR ∈ {3, 6, 10} dB`, `−6 dB` censoring penalty, or excluding Task 5 flagged frames (`2014`: `+7.65 dB` `sig`; `2018`: `+4.05 dB` `null`) leaves every season's verdict unchanged.
+- **Outline buffer gradient (`−2 km > 0 km > +2 km` in 5/5 seasons, Lindzey et al. 2020 check):**
+  - `2011`: `+7.49 (sig)` → `+3.68 (sig)` → `+2.82 (sig)`
+  - `2012`: `+7.13 (sig)` → `+4.98 (sig)` → `+1.25 (null)`
+  - `2014`: `+7.57 (sig)` → `+6.02 (sig)` → `+5.05 (sig)`
+  - `2016`: `+6.60 (sig)` → `+5.05 (sig)` → `+2.64 (null)`
+  - `2018`: `+5.80 (sig, p=0.006)` → `+4.37 (null)` → `+3.88 (null)`
+
+---
+
+## 4. Fake-Lake Placebo Test (`15_placebo_fake_lakes.ipynb`, `f530c29` / `0ae9e7b`)
+
+`61` shifted `Rec1-2` outlines on a `25 km` grid (`[−100, +100] km`, disjoint from all real lakes `+ 2 km`); `52` crossed by radar across `221` frames (`342,466` picked non-lake traces, `0` failed). Required sample size: `N ≥ 19` qualifying fake lakes per season.
+
+- **Positive control (real `Rec1-2` through notebook `15`):** **PASS** in all 5 seasons (`2011`: `n=3097, +3.677 dB`; `2012`: `n=1713, +4.975 dB`; `2014`: `n=4908, +6.018 dB`; `2016`: `n=3345, +5.052 dB`; `2018`: `n=5231, +4.373 dB` — exact match to Task 7 within `≤ 0.005 dB`). *(Caveat: confirms equivalence on the real lake only, not placebo-only design choices.)*
+
+| Season (Band) | Real `ΔP` (dB) | `N_qual` (Separate*) | Fake Med. (dB) | Max `\|fake Δ\|` (dB) | `\|Δ\| ≥ \|real\|` (Separate*) | `p_abs` | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `2011 (9.5 MHz)` | `+3.68` | `18` (`9`) | `−0.21` | `6.13` | `4` (`3`) | `0.2632` | **`not testable`** (`N<19`) |
+| `2012 (9.5 MHz)` | `+4.98` | `4` (`2`) | `−0.19` | `6.83` | `1` (`1`) | `0.4000` | **`not testable`** (`N<19`) |
+| `2014 (50 MHz)` | `+6.02` | `3` (`3`) | `+0.19` | `1.29` | `0` (`0`) | `0.2500` | **`not testable`** (`N<19`) |
+| `2016 (50 MHz)` | `+5.05` | `2` (`1`) | `−0.21` | `1.34` | `0` (`0`) | `0.3333` | **`not testable`** (`N<19`) |
+| `2018 (50 MHz)` | `+4.37` | `4` (`2`) | **`+3.05`** | `7.52` | `1` (`1`) | `0.4000` | **`not testable`** (`N<19`) |
+
+*\*Largest non-overlapping outline set chosen without looking at dB values (rule `24acd6e`). Non-overlapping outlines can still share outside controls via their `10 km` boxes, so these counts are optimistic.*
+
+- **Notable non-lake extremes:** `FAKE_017` (`dx=−75, dy=+100 km`) reached **`+7.52 dB` (`2018`)** and **`+5.64 dB` (`2011`)**—the same unmapped location bright in two bands/years. Other extremes: `FAKE_011` (`−6.83 dB`, `2012`), `FAKE_024` (`−6.13 dB`, `2011`), `FAKE_013` (`+5.63 dB`, `2011`).
+- **Grid-widening decision:** Not recommended (`2011` would require ~99 placebos with zero new exceedances to reach `0.05`). No thresholds were lowered.
+
+---
+
+## 5. Invalidated, Skipped & Open Items
+
+- **Superseded Task 7 first run (invalidated, retained in `NOTES.md`):** Pooled cross-season matching (`+4.32` / `+5.60 dB`) and the unmatched synthetic injection curve were retired in `PREREGISTRATION.md` (`9aa8133`).
+- **Valid matched injection test:** **Skipped** by operator decision (cannot resolve `not testable` G2 or placebo verdicts).
+- **Task 8 (abruptness, slope, roll, hydraulic potential):** **Not started** (entry condition not met).
+- **Gate G1 QA:** Not formally closed.
+- **Placebo-only caveats logged in `PREREGISTRATION.md`:** `25 km` grid overlaps `~55 km` lake width; `135 km` search radius vs `~141.4 km` corner shift; code-only `n_out ≥ 100` filter; size filter uses picked `n_in_fake ≥ 0.5 × real_n_in_total` (matching `n_in_total`, not `n_matched`).
+- **Unchecked minor loose ends:**
+  - `2009–2010` frame availability near `Rec1-2` (addendum `i`).
+  - Unit/column verification in the Zenodo `18354195` README for Task 6.
+  - Literature check of **Humbert et al. (2018)** and **Fricker et al. (2014)** for prior radar imagery over `Rec1`.
+  - Saved Colab outputs live in Google Drive and `NOTES.md`, not yet embedded inside notebooks `13–15`.
+
+---
+
+## 6. Key Audit Trail (Git Commits on `origin/main`)
+
+- `5b1fa81` — G0 Conditional Go & notebooks `04–08`
+- `673e488` / `4af3da9` — Tasks 2 & 3 PASS
+- `9f291c9` — Task 4 preregistration frozen (`PREREGISTRATION.md`)
+- `7a9a5ce` / `1c2f02a` — Tasks 5 & 6 PASS
+- `9aa8133` / `654b27e` / `567790e` / `a58e3a7` — Post-Task-7 amendments, addendum `(f–k)`, Gate G2 rules `(l, l1, l2)`
+- `e610dc1` — Gate G2 `50 km` results (`not testable` within-season; cross-season offsets)
+- `1df2415` / `43000d8` — Amended Task 7 (`13_task7_bed_strength.ipynb`) & logged results
+- `151f5eb` / `19a2108` — Fake-lake placebo (`15_placebo_fake_lakes.ipynb`) & logged results
+- `f530c29` / `c022d37` — Positive control added & PASS
+- `24acd6e` / `cf94292` / `0ae9e7b` — Non-overlapping placebo count rule, counts & notebook cell
