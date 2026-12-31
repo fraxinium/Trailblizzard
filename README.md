@@ -45,3 +45,12 @@ Trailblizzard/
 3. **Every anomaly is a candidate**, never a discovery — no single proxy (e.g., radar brightness alone) is enough to claim a physical mechanism.
 4. **Heavy ML/detectors stay deferred** until at least one study passes calibration (G2) and placebo checks.
 5. **Environment:** Study-specific dependencies live inside each study or `env/` (e.g., radar studies currently use Colab CPU with **`xopr==0.7.0`** and `oprdata`/`oprdata` public basic auth for `data.cresis.ku.edu`). See [env/colab-notes.md](env/colab-notes.md).
+
+---
+
+## License & Citation
+
+- **Code & notebooks:** [MIT License](LICENSE)
+- **Reports, docs, notes & figures:** [CC BY 4.0](LICENSE-DOCS)
+- **How to cite:** See [CITATION.cff](CITATION.cff) (or click **Cite this repository** on GitHub)
+

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this repository, its code, or its case-study report, please cite it as below."
+type: software
+title: "Trailblizzard — Trailblizz (Rec1-2 Case Study)"
+authors:
+  - name: "fraxinium"
+version: "v1.0-Trailblizz"
+date-released: "2026-12-31"
+repository-code: "https://github.com/fraxinium/Trailblizzard"
+url: "https://github.com/fraxinium/Trailblizzard"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Antarctica
+  - cryosphere
+  - subglacial lakes
+  - Recovery Glacier
+  - Rec1-2
+  - ice-penetrating radar
+  - Operation IceBridge
+  - preregistration
+abstract: >-
+  Preregistered, physics-based polar and cryosphere research hub. Study #1
+  (Trailblizz, v1.0-Trailblizz) audits Operation IceBridge / CReSIS DC-8 bed
+  echo power over active subglacial lake Rec1-2 (Recovery Glacier, East
+  Antarctica) across 2011–2018 with matched controls, censoring, block
+  bootstrap, crossover calibration checks (Gate G2), and fake-lake placebos.
