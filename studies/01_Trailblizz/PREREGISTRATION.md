@@ -4,7 +4,7 @@
 **Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
 **Target region:** Recovery Glacier, East Antarctica — **primary target: `Rec1-2`** (`Rec2` set aside, `RecN2` supporting only)  
 **CRS:** EPSG:3031 (Antarctic Polar Stereographic)  
-**Active brief:** `ANTIGRAV_HANDOFF.md` (2026-12-29) overrides older `v2`/`v3` plans where they differ.
+**Active brief:** `ANTIGRAV_HANDOFF.md` (2026-12-29) overrides older draft plans where they differ.
 
 ---
 
@@ -53,7 +53,7 @@
 
 *Note on Task 5 hand-check:* The blind check was not fully blind to location (thumbnails carried inside/outside labels), and `64.9%` is not population-level sensitivity because traces were sampled 50/50 on `echo_seen=True`/`False`.
 
-*Hold:* Do not quote pooled Task 7 numbers (`+4.32` / `+5.60 dB`), sensitivity table, or injection detection limit until the amended Task 7 notebook is re-run with saved outputs. Old results are retained in `NOTES.md` for auditability. Do **not** re-run yet.
+*Hold:* Do not quote pooled Task 7 numbers (`+4.32` / `+5.60 dB`), sensitivity table, or injection detection limit until the amended Task 7 notebook is re-run with saved outputs. Old results are retained in `Auxiliary-Notebook.md` for auditability. Do **not** re-run yet.
 
 #### Addendum *(ADDED 2026-12-30, before re-run; no values changed)*
 
@@ -95,8 +95,8 @@
 
 | Date | Change | Reason |
 |---|---|---|
-| 2026-12-28 | Adopted v3 Hybrid (Local < 5 GB + Colab CPU/T4 + Google Drive archive) | Minimize local disk/GPU requirements while preserving Gate G6 reproducibility and provenance |
-| 2026-12-28 | Initialized repo scaffold and Phase 0 Colab notebooks | Step 1 of v3 Section 8 |
+| 2026-12-28 | Adopted Local (< 5 GB) + Colab CPU/T4 + Google Drive archive setup | Minimize local disk/GPU requirements while preserving Gate G6 reproducibility and provenance |
+| 2026-12-28 | Initialized repo scaffold and Phase 0 Colab notebooks | Trailblizz setup |
 | 2026-12-29 | **Gate G0 Conditional Go:** narrowed H1 scope to **Rec1-2 case study** (`Rec2` bed hidden by haze; `RecN2` very faint / supporting only; 3+ usable lakes not met; outside echo presence 65% vs 70% target) | Lake-outline audit (`04–08`) supersedes hand-drawn AOI (`430 frames / 21,294 km`); 191 frames near outlines, 86 frames / 1,490 unique km / 115 crossovers / 2.33 GB within 10 km of SF2018 lakes |
 | 2026-12-29 | Deferred autoencoder, 5-detector pipeline, and bulk downloads | Revisit only if physics-based Rec1-2 bed-echo strength comparison gives a reason |
 | 2026-12-30 | **Post-Task-7 Amendment** (after seeing Task 7 results; thresholds unchanged, old results kept) | Code audit flagged cross-season matching in pooled/sensitivity rows, invalid unmatched injection test, dropped unpicked traces, and ignored outside-control reuse in bootstrap; pooled results placed on hold pending amended re-run |

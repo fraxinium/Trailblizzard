@@ -1,4 +1,4 @@
-"""Precision safeguards for radar patch storage (v3 Section 3)."""
+"""Precision safeguards for radar patch storage."""
 
 from __future__ import annotations
 

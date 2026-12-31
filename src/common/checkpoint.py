@@ -1,4 +1,4 @@
-"""Atomic checkpointing with .done SHA-256 sidecars (v3 Section 4)."""
+"""Atomic checkpointing with .done SHA-256 sidecars."""
 
 from __future__ import annotations
 

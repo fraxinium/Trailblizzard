@@ -10,7 +10,7 @@ Each investigation lives in its own isolated subfolder under **`studies/`** whil
 
 | Study | Code Name | Region / Target | Status | Entry Doc |
 |---|---|---|---|---|
-| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Complete (untagged)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
+| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Frozen (`v1.0-Trailblizz`)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
 
 ---
 
@@ -25,10 +25,10 @@ Trailblizzard/
   src/                       # Reusable radar, GIS, provenance & stats helpers
   tests/                     # Core unit tests
   studies/
-    01_Trailblizz/           # Study #1: Trailblizz (frozen v1.0-rec1-2, read-only)
+    01_Trailblizz/           # Study #1: Trailblizz (frozen v1.0-Trailblizz, read-only)
       REPORT.md
       PREREGISTRATION.md
-      NOTES.md
+      Auxiliary-Notebook.md
       config/
       notebooks/             # 00..15
       results/

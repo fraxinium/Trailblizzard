@@ -1,4 +1,4 @@
-"""Manifest and SHA-256 provenance utilities (v3 Section 5)."""
+"""Manifest and SHA-256 provenance utilities."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def sha256_file(path: Path | str, chunk_size: int = 8 * 1024 * 1024) -> str:
 
 
 def ensure_manifest(manifest_path: Path | str) -> Path:
-    """Ensure manifest CSV exists with exact v3 header columns."""
+    """Ensure manifest CSV exists with standard header columns."""
     p = Path(manifest_path)
     p.parent.mkdir(parents=True, exist_ok=True)
     if not p.exists():
@@ -86,7 +86,7 @@ def append_manifest(
                 raise ValueError(
                     f"Refusing to reuse logical_id '{row.logical_id}' for different "
                     f"content hash ({row.sha256[:12]} vs {r['sha256'][:12]}). "
-                    "Assign a new logical_id per v3 Section 5."
+                    "Assign a new logical_id."
                 )
     data = asdict(row)
     with p.open("a", newline="", encoding="utf-8") as f:

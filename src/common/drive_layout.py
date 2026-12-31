@@ -1,4 +1,4 @@
-"""Google Drive archive layout helper (v3 Section 2)."""
+"""Google Drive archive layout helper."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit tests for v3 core provenance, checkpoint, precision, and reproducibility utils."""
+"""Unit tests for core provenance, checkpoint, precision, and reproducibility utils."""
 
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ def test_float16_roundtrip_check() -> None:
 
     # Unreasonably large scale must fail < 0.05 dB check
     with pytest.raises(ValueError, match="round-trip error"):
-        normalized_db_to_float16(np.array([100.5], dtype=np.float32), scale_db=1.0, max_error_db=0.05)
+        normalized_db_to_float16(np.array([1000.3], dtype=np.float32), scale_db=1.0, max_error_db=0.05)
 
 
 def test_seed_everything_determinism() -> None:

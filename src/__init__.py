@@ -1,1 +1,1 @@
-"""Trailblizzard — Polar Discovery Pipeline (v3 Hybrid)."""
+"""Trailblizzard — Polar & Cryosphere Research Hub."""

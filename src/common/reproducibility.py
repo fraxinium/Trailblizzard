@@ -1,4 +1,4 @@
-"""Deterministic seeding helpers (v3 Section 4 / Gate G6)."""
+"""Deterministic seeding helpers (Gate G6)."""
 
 from __future__ import annotations
 

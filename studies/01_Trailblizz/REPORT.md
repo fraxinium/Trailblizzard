@@ -120,7 +120,7 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
 
 ## 5. Invalidated, Skipped & Open Items
 
-- **Superseded Task 7 first run (invalidated, retained in `NOTES.md`):** Pooled cross-season matching (`+4.32` / `+5.60 dB`) and the unmatched synthetic injection curve were retired in `PREREGISTRATION.md` (`9aa8133`).
+- **Superseded Task 7 first run (invalidated, retained in `Auxiliary-Notebook.md`):** Pooled cross-season matching (`+4.32` / `+5.60 dB`) and the unmatched synthetic injection curve were retired in `PREREGISTRATION.md` (`9aa8133`).
 - **Valid matched injection test:** **Skipped** by operator decision (cannot resolve `not testable` G2 or placebo verdicts).
 - **Task 8 (abruptness, slope, roll, hydraulic potential):** **Not started** (entry condition not met).
 - **Gate G1 QA:** Not formally closed.
@@ -129,7 +129,7 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
   - `2009–2010` frame availability near `Rec1-2` (addendum `i`).
   - Direct verification of the Zenodo `18354195` README units/columns for Task 6.
   - Literature overlap check completed (`Pre-Freeze Review.md`, 2026-12-30); remaining `[unverified]` PDF details are Humbert et al. (2018) `R1` radargram specifics, Fricker et al. (2014) `Fig. 5` panel-to-lake labels, and GIS overlap of `FAKE_017` with Wilson (2025) / Livingstone (2022) / `RecN1–14` shapefiles.
-  - Saved Colab outputs live in Google Drive and `NOTES.md`, not yet embedded inside notebooks `13–15`.
+  - Saved Colab outputs live in Google Drive and `Auxiliary-Notebook.md`, not yet embedded inside notebooks `13–15`.
 
 ---
 
@@ -153,7 +153,7 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
 - `673e488` / `4af3da9` — Tasks 2 & 3 PASS
 - `9f291c9` — Task 4 preregistration frozen (`PREREGISTRATION.md`)
 - `7a9a5ce` / `1c2f02a` — Tasks 5 & 6 PASS
-- `b4a2e5f` — Superseded initial Task 7 run (retained in `NOTES.md` for auditability)
+- `b4a2e5f` — Superseded initial Task 7 run (retained in `Auxiliary-Notebook.md` for auditability)
 - `9aa8133` / `654b27e` / `567790e` / `a58e3a7` — Post-Task-7 amendments, addendum `(f–k)`, Gate G2 rules `(l, l1, l2)`
 - `7c66191` / `e610dc1` — Gate G2 box widened `10 → 50 km` & `50 km` results (`not testable` within-season; cross-season offsets)
 - `1df2415` / `43000d8` — Amended Task 7 (`13_task7_bed_strength.ipynb`) & logged results
