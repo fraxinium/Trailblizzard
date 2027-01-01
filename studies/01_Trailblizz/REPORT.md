@@ -125,11 +125,12 @@ All revised per-flight `(l1)` checks are also `not testable` (`n = 1–7`). Note
 - **Task 8 (abruptness, slope, roll, hydraulic potential):** **Not started** (entry condition not met).
 - **Gate G1 QA:** Not formally closed.
 - **Placebo-only caveats logged in `PREREGISTRATION.md`:** `25 km` grid overlaps `~55 km` lake width; `135 km` search radius vs `~141.4 km` corner shift; code-only `n_out ≥ 100` filter; size filter uses picked `n_in_fake ≥ 0.5 × real_n_in_total` (matching `n_in_total`, not `n_matched`).
-- **Unchecked minor loose ends:**
-  - `2009–2010` frame availability near `Rec1-2` (addendum `i`).
+- **Minor checks closed:**
+  - `2009–2010` frame check near `Rec1-2` (addendum `i`): **`0` frames within `10 km`** (`2009_Antarctica_DC8`: `0`, `2010_Antarctica_DC8`: `0`).
+  - Task 3 (`20,775`) vs Task 7 (`20,767`) picked outside trace count (`8`-trace difference): Task 3 checks `np.isfinite(pick)` (bed pick only), whereas Task 7 also requires a surface pick (`np.isfinite(ts)`) and `tb > ts + 5.0 µs` to compute ice thickness `h_ice`.
   - Zenodo `18354195` `.dat` schema verified (`[decimal_year, dz]`, headerless CSV; no `README.txt` inside the archive, units inferred `m`).
   - Literature overlap check completed (2026-12-30); `Fricker et al. (2014)` Fig. 5 mapping verified (`a: Rec3 / track 305`, `b: Rec2 / track 285`, `c: Rec1 / track 1297`). `Humbert et al. (2018)` contains no `R1` radargram, reflection coefficient, classification score, or dB value.
-  - Saved Colab outputs live in Google Drive and `Auxiliary-Notebook.md`, not yet embedded inside notebooks `13–15`.
+  - All `12` `.ipynb` notebooks (`00–15`) now include embedded Colab outputs in the repository.
 
 ---
 

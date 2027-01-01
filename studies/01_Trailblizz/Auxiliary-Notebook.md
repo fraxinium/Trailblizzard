@@ -177,3 +177,8 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - `2016`: `N=2`, **`separate=1`** | `|Δ| ≥ |real|`: `0`, **`separate=0`**
   - `2018`: `N=4`, **`separate=2`** | `|Δ| ≥ |real|`: `1`, **`separate=1`**
   - *Note:* Non-overlapping outlines can still share outside controls via their `10 km` boxes, so these are **optimistic** counts of independence. All 5 seasons remain **`not testable`**. In `2011`, `3` of the `9` separate fake lakes still reach or exceed `Rec1-2`'s `+3.68 dB`.
+- **2027-01-01 Verification checks (`v1.1-Trailblizz`):**
+  - **Addendum `(i)` `2009–2010` frame check (`10 km` buffer around `Rec1-2`):** `2009_Antarctica_DC8`: `0` frames; `2010_Antarctica_DC8`: `0` frames (`xopr==0.7.0`, `query_frames` returned `None`).
+  - **Task 3 vs Task 7 outside picked trace count (`20,775` vs `20,767`, `8`-trace diff):** Notebook `10` filters on `np.isfinite(pick)` (bed pick only), whereas notebook `13` additionally requires `np.isfinite(ts) and np.isfinite(tb) and tb > ts + 5.0` to compute ice thickness. Confirmed `out_bad_surf` (`surf_noise` NaN with valid `pk_2`/`noise_2`) = `0`.
+  - **G2 `2016 − 2014` overlap confirmed from embedded notebook `14` output:** `n_total=47`, `n_both_det=32`, `n_one_sided=5`, `n_neither=0`, `n_unpicked_involved=12` → pure `n_lost_unpicked=10` (`2` overlap with `one_sided`).
+  - **Embedded outputs:** All `12` `.ipynb` notebooks (`00–15`) now contain saved Colab outputs.
