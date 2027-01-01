@@ -15,7 +15,7 @@ project:
 # Retained only as historical reference.
 aoi:
   bbox_lonlat_superseded: [-40.0, -83.5, -10.0, -79.0]
-  lake_outline_buffers_km: [0, 2, 5, 10]
+  lake_outline_buffers_km: [-2, 0, 2]  # superseded historical [0, 2, 5, 10] per PREREGISTRATION.md Section 2
 
 limits:
   max_download_gb: 20.0
@@ -37,9 +37,9 @@ sources:
   opr:
     xopr_version: "0.7.0"
     collections_9_5mhz:
-      - 2009_Antarctica_DC8
       - 2011_Antarctica_DC8
       - 2012_Antarctica_DC8
+    # 2009_Antarctica_DC8 excluded from analysed 2011-2018 seasons (availability check pending, addendum i)
     collections_50mhz:
       - 2014_Antarctica_DC8
       - 2016_Antarctica_DC8

@@ -4,7 +4,7 @@
 **Start date:** 2026-12-28 (target timeline kick-off: 2027-01-04)  
 **Target region:** Recovery Glacier, East Antarctica — **primary target: `Rec1-2`** (`Rec2` set aside, `RecN2` supporting only)  
 **CRS:** EPSG:3031 (Antarctic Polar Stereographic)  
-**Active brief:** `ANTIGRAV_HANDOFF.md` (2026-12-29) overrides older draft plans where they differ.
+**Note:** Approved 2026-12-29 plan overrides older draft plans where they differ.
 
 ---
 

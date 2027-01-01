@@ -21,7 +21,7 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - **Real Recovery coverage: 430 frames (~21,294 km)** across 6 DC8 seasons: `2009_Antarctica_DC8` (2 frames), `2011_Antarctica_DC8`, `2012_Antarctica_DC8` (narrowband `9.5 MHz` @ `193.9 MHz`) and `2014_Antarctica_DC8`, `2016_Antarctica_DC8`, `2018_Antarctica_DC8` (wideband `50 MHz` @ `190 MHz`).
     - Notable bonus: `2018_Antarctica_DC8` overlaps early ICESat-2 (reduces epoch mismatch for H1).
     - Notable QA previews: circular turn loops visible on `2016`/`2018` tracks (expected to trigger roll > 5° QA flag in Phase 1).
-- **2026-12-29 Handoff (`ANTIGRAV_HANDOFF.md`) & G0 Conditional Go:**
+- **2026-12-29 G0 Conditional Go:**
   - Older hand-drawn AOI (`430 frames / 21,294 km`) is **superseded** (missed most Recovery lakes, included Slessor). Lake-outline search found **191 frames**; within 10 km of SF2018 lakes: **86 frames, 1,490 unique km, 115 crossovers, 2.33 GB measured**.
   - **Conditional Go narrowed to `Rec1-2` case study** (`Rec2` hidden by haze; `RecN2` very faint / supporting only; outside echo presence 65% misses 70% threshold; 3+ usable lakes not met).
   - **Rec1-2 echo presence (picked traces, peak > 6 dB above nearby noise):** 2011: 53%/47% (FA 0/1%); 2012: 75%/69% (FA 0/3%); 2014: 87%/78% (FA 4/8%); 2016: 81%/65% (FA 3/2%); 2018: 76%/60% (FA 0/6%); All: **76% inside / 65% outside** (~74% / ~50% counting unpicked as no echo). **NOT evidence of water** (thickness, roughness, surface scattering, attenuation uncontrolled).
@@ -29,7 +29,7 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
   - **Pinned `xopr==0.7.0`** in `env/colab-notes.md` (Known Issue #6).
   - **Deferred:** No autoencoder, no 5-detector pipeline, no bulk download of all frames.
   - **Task 2 PASS (`09_reproduce_rec1_2_g0.ipynb` run in Colab CPU, Python 3.13.18, `xopr==0.7.0`):**
-    - `Rec1-2` loaded (`x=-477837.4922, y=841946.2382`, EPSG:3031 assumed, area `574.3 km²`); 36 frames within 10 km (`2011`: 9, `2012`: 7, `2014`: 7, `2016`: 7, `2018`: 6).
+    - `Rec1-2` loaded from headerless 51-vertex closed `x,y` CSV (`lake outlines__Rec1-2.csv`, start/end `x=-477837.4922, y=841946.2382`, span `x=[-479.1, -424.2] km`, `y=[832.1, 858.7] km`, no embedded CRS metadata; consistent with `EPSG:3031` meters and area `574.3 km²`); 36 frames within 10 km (`2011`: 9, `2012`: 7, `2014`: 7, `2016`: 7, `2018`: 6).
     - **Units confirmed:** `Data_20121018_02_003` has `dtype=float32`, `long_name='radar echo power'`, `comment='Radar echo power in linear scale'` → `10 * np.log10(...)` is exact.
     - **Exact match within ±0.5 pp** (threshold ±2 pp):
       - `2011`: 52.6% in (-0.4 pp) / 47.0% out (0.0 pp)
@@ -73,7 +73,7 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
       - `2018` (`50 MHz`): `2018.80`, `dz = 2.85` (gap `-0.00 yr`)
     - **ICESat (`is`, 17 pts, 2003.83–2009.76):** rises from `0.0` to peak `~5.4` (~2008), ends at `4.58` (`2009.76`, `2.04–9.04 yr` before radar).
     - **ICESat-2 (`is2`, 57 pts, 2018.79–2023.4):** overlaps only `2018` (`gap = -0.01 yr`, `dz = 2.59`; `~0.26` offset below `atm`'s `2.85` at `2018.80` — likely sensor tie-in/datum offset, not a step). Ranges `~2.3–2.8` through 2023.
-    - **Takeaway for Task 7:** `2011` & `2012` (`9.5 MHz`) were flown during a **published drainage/lowering phase** (`3.93 → 3.48`), while `2014–2018` (`50 MHz`) span the **low-stand and modest refill** (`2.32 → 2.45 → 2.85`). Do not mix pre-2010 `is` or post-2018 `is2` as contemporaneous with `2011–2016`. Units assumed meters per Zenodo README.
+    - **Takeaway for Task 7:** `2011` & `2012` (`9.5 MHz`) were flown during a **published drainage/lowering phase** (`3.93 → 3.48`), while `2014–2018` (`50 MHz`) span the **low-stand and modest refill** (`2.32 → 2.45 → 2.85`). Do not mix pre-2010 `is` or post-2018 `is2` as contemporaneous with `2011–2016`. `.dat` schema verified as headerless 2-column CSV (`decimal_year, dz`); no `README.txt` inside the archive, so height units (`m`) are inferred from dataset context (Feng et al., 2026) and magnitude (`0.00–5.42`).
   - **Task 7 PASS (`13_task7_bed_strength.ipynb`, 36 frames, 39,105 valid traces, 0 failed, 2026-12-30):**
     - Outline areas: `−2 km = 300.8 km²`, `0 km = 574.3 km²`, `+2 km = 874.5 km²`.
     - **Primary (`0 km`, `GAP=2.0 µs`, `N_a=12 dB/km`, censored at floor `noise + 6 dB`, `2 km` block bootstrap `B=2000`):** all pooled bands & individual seasons are significantly brighter inside `Rec1-2` (`p = 0.0005` bootstrap floor):
@@ -119,7 +119,7 @@ Log API differences, unexpected data quirks, Gate outcomes, and environment chan
     - `2012`, `2016`, `2018`: `0` intersections → **`not testable`**.
   - **Revised `(l1)` per-flight:** ALL flights `not testable` (`n=1–7`). Note `Data_20111020_02` shows `-5.08 dB` on only `n=2`.
   - **Between-season (`100 m` primary — major calibration finding):**
-    - `50 MHz: 2016 - 2014`: `n_total=47`, **`n_both_det=32`**, `n_one_sided=5`, `n_lost_unpicked=12`, `med_signed=+2.25 dB`, `med_abs=2.47 dB`, `med_abs_bed=6.0 m` → **`pass`**. *Caveat:* `med_angle=0.7°` (mostly nearly parallel repeat tracks, not independent high-angle crossings). At `250 m`: `n=35`, `+2.51 dB`, `5.7 m` (`pass`).
+    - `50 MHz: 2016 - 2014`: `n_total=47`, **`n_both_det=32`**, `n_one_sided=5`, `n_lost_unpicked=10` (`n_unpicked_involved=12`; `2` intersections overlapped with `one_sided`), `med_signed=+2.25 dB`, `med_abs=2.47 dB`, `med_abs_bed=6.0 m` → **`pass`**. *Caveat:* `med_angle=0.7°` (mostly nearly parallel repeat tracks, not independent high-angle crossings). At `250 m`: `n=35`, `+2.51 dB`, `5.7 m` (`pass`). *(Fixed in `14_gate_g2_crossovers.ipynb`: previously `n_lost_unpicked` summed `unpicked_involved`, double-counting those `2` `one_sided` rows.)*
     - `50 MHz: 2018 - 2014`: `n=11`, `med_angle=61.6°`, **`+5.95 dB`**, `14.3 m` → **`not testable`** (`250 m`: `n=12`, `+4.20 dB`).
     - `50 MHz: 2018 - 2016`: `n=10`, `med_angle=50.8°`, **`+4.31 dB`**, `16.9 m` → **`not testable`** (`250 m`: `n=11`, `+3.43 dB`).
     - `9.5 MHz: 2012 - 2011`: `n=11`, `med_angle=54.2°`, **`+12.12 dB`**, `23.7 m` → **`not testable`** (`250 m`: `n=13`, `+11.38 dB`).
