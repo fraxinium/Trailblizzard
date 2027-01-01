@@ -10,7 +10,8 @@ Each investigation lives in its own isolated subfolder under **`studies/`** whil
 
 | Study | Code Name | Region / Target | Status | Entry Doc |
 |---|---|---|---|---|
-| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Frozen (`v1.0-Trailblizz`)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
+| **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Official Frozen (`v1.1-Trailblizz`)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
+| **`02_Defrost`** | **Defrost** | `FAKE_017` check & pipeline stress test | **Preregistered** (`2027-01-01`, frozen) | [PREREGISTRATION.md](studies/02_Defrost/PREREGISTRATION.md) |
 
 ---
 
@@ -25,12 +26,19 @@ Trailblizzard/
   src/                       # Reusable radar, GIS, provenance & stats helpers
   tests/                     # Core unit tests
   studies/
-    01_Trailblizz/           # Study #1: Trailblizz (frozen v1.0-Trailblizz, read-only)
+    01_Trailblizz/           # Study #1: Trailblizz (official frozen v1.1-Trailblizz, read-only)
       REPORT.md
       PREREGISTRATION.md
       Auxiliary-Notebook.md
       config/
       notebooks/             # 00..15
+      results/
+    02_Defrost/              # Study #2: Defrost (preregistered 2027-01-01)
+      PREREGISTRATION.md
+      PLAN.md
+      FIX_IT.md
+      config/
+      notebooks/
       results/
 ```
 

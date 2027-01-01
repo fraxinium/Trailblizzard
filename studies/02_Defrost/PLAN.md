@@ -1,0 +1,93 @@
+# Defrost: `FAKE_017` Check and Pipeline Stress Test
+
+**Study:** `02_Defrost` (Trailblizzard follow-up) · **Baseline:** `01_Trailblizz` (`v1.1-Trailblizz`, official frozen)  
+**Status:** **Preregistered (`2027-01-01`)** — rules frozen in [PREREGISTRATION.md](PREREGISTRATION.md) before opening any new results.  
+**Nature:** Exploratory (target chosen after seeing `01_Trailblizz` placebo extremes). Does **not** try to prove subglacial water.
+
+---
+
+## Goals
+
+1. Find out what makes `FAKE_017` bright, or show that we cannot tell.
+2. Stress-test the pipeline: what drives the biggest bright and dim placebo outliers (`FAKE_017`, `FAKE_011`, `FAKE_013`, `FAKE_024`)? Because these are picked after the fact, this gives **no** false-alarm rate.
+3. Check whether the `Rec1-2` result depends on one flight or one direction/side.
+4. Decide the next route: **Slessorium** (Slessor Glacier coverage screen) or **`[PLACEHOLDER]`**.
+
+---
+
+## Baseline Carried Over (`v1.1-Trailblizz`)
+
+- `Rec1-2`: brighter in `2011`, `2012`, `2014`, `2016` (`+3.68` to `+6.02 dB`); `null` in `2018` (`+4.37 dB`, `p = 0.056`). Uncalibrated candidate, no water claimed.
+- `Rec1-2` outline: `574.3 km²`, Zenodo `18354195` v3 (Feng et al., 2026; headerless `[decimal_year, dz]` `.dat` series, units inferred `m`).
+- Gradient `−2 km > 0 km > +2 km` in all 5 seasons.
+- Unpicked dropout uneven: `17.6–33.8%` outside vs `0.4–8.3%` inside.
+- G2 within season (`0–11` crossovers; `30` needed) and placebo test (`2–18` placebos; `19` needed): `not testable`. Between-season offsets reach `+12.12 dB`.
+- `FAKE_017` (`dx = −75 km, dy = +100 km`): `+5.64 dB` (`2011`), `+7.52 dB` (`2018`). Other extremes: `FAKE_011` `−6.83 dB` (`2012`), `FAKE_024` `−6.13 dB` (`2011`), `FAKE_013` `+5.63 dB` (`2011`).
+- Completed from the original draft checklist:
+  - [x] G2 `2016 − 2014` overlap resolved (`n_total = 47`: `32` both-det, `5` one-sided, `10` pure `n_lost_unpicked`, `2` overlapping `one_sided` → `n_unpicked_involved = 12`).
+  - [x] `2018` p-values (`0.056` vs `0.074`) explained (sequential RNG stream reuse in notebook `13`).
+  - [x] `2009–2010` DC-8 frames near `Rec1-2` checked (`0` frames within `10 km`).
+  - [x] Humbert (2018) and Fricker (2014) Fig. 5 mapping verified.
+  - [x] Saved Colab outputs embedded in all 12 notebooks (`00–15`).
+  - [x] Official release tagged `v1.1-Trailblizz`.
+
+---
+
+## Steps
+
+1. **Baseline frozen** — Complete (`v1.1-Trailblizz`, `9a9209f`; official metadata updated).
+2. **Locate `FAKE_017`** — Complete (`EPSG:3031` centroid `−528,729.2, 944,317.6 m`; WGS84 `−80.06321°, −29.24473°`; bounds `x=[−554,132.7, −499,249.0]`, `y=[932,141.2, 958,681.5]`).
+3. **Freeze the rules** — Complete ([PREREGISTRATION.md](PREREGISTRATION.md): `M = 3.0 dB` + `2.0 dB` sensitivity, dual `25%` + enrichment overlap rule, `±45°` along-/across-flow sectors, `100`-trace / `5`-block floors per sector).
+4. **Map check** (see [FIX_IT.md](FIX_IT.md)). Published lake outlines (Wilson 2025, Livingstone 2022, Feng 2026 `RecN1–14`), drainage basin, rock/geology, ice speed, bed elevation & error.
+5. **Coverage check.** Which seasons/flights cross each target (`Rec1-2`, `FAKE_017`, `FAKE_011`, `FAKE_013`, `FAKE_024`), and how many traces and 2 km blocks fall on each side.
+6. **Data tests** on all 5 targets: same-flight contrast, direction sectors (along vs across flow), dropout/censoring, then radargrams for roll, gain jumps, and terrain.
+7. **Write the outcome**, including empty and failed tests, and pick a route (**Slessorium** or **`[PLACEHOLDER]`**).
+8. **Separate add-on:** matched injection test on `Rec1-2` for smallest detectable difference (does not alter frozen rules).
+
+*Time box for Steps 4–6:* ~1 working day. Extend only by recording why.
+
+---
+
+## Failure Routes
+
+| Failure | Route |
+| --- | --- |
+| No polygon available | Rebuild from published source; label location work provisional until then |
+| Too little coverage of `FAKE_017` | Record `not testable` and go to the coverage screen |
+| Known lake explains it | Close the target; consider as a positive example after checking its dates |
+| Flight or side explains it | Add same-flight and sector controls to the pipeline; re-run `Rec1-2` under a new preregistration in a new folder, leaving `01_Trailblizz` (`v1.1-Trailblizz`) untouched |
+| `Rec1-2` also collapses | Report openly and reframe as a method and limits study |
+| Stays bright | Preregister as its own target and confirm with unseen data |
+| Paper or dataset inaccessible | Mark as unverified and do not rest a conclusion on it |
+
+---
+
+## Choosing the Next Route
+
+Before measuring any brightness, screen candidate lakes for coverage: **`≥ 30` within-season crossovers** (50 km box) and **`≥ 19` qualifying placebos**.
+
+- **Slessorium:** a Slessor lake passes the screen and its basin and data are confirmed (starting targets: `Slessor1/2/3` & Wilson 2025 lakes radar audit, Rippin et al. 2006 `STN` dropout audit, ICESat-2 height record for `Slessor2`/`Slessor3`).
+- **`[PLACEHOLDER]`:** a better-covered target elsewhere, or a methods paper, if Slessor fails the screen.
+
+If nothing passes, publish the `Rec1-2` sensitivity study and state what data would be needed.
+
+---
+
+## Papers to Open and Verify Before Citing
+
+Search by coordinates (`FAKE_017` is an internal label and will not appear in papers). Check existing verified entries in [CITATIONS.md](../../CITATIONS.md) first.
+
+- **Already verified in `CITATIONS.md`:** Wilson et al. 2025 (`10.1038/s41467-025-63773-9`), Livingstone et al. 2022 (`10.1038/s43017-021-00246-9`), Siegfried & Fricker 2018 (`10.1017/aog.2017.36`), Feng et al. 2026 (`10.5194/tc-20-2417-2026`), Fricker et al. 2014 (`10.3189/2014JoG14J063`), Humbert et al. 2018 (`10.1029/2017JF004591`), Hills et al. 2024 (`10.1029/2024GL109248`), Lindzey et al. 2020 (`10.5194/tc-14-2217-2020`).
+- **To open & verify before citing:** Diez et al. 2019 (patchy water), Li, Lu & Siegert 2020 (`10.3389/feart.2020.00294`), Rippin et al. 2006 (`10.3189/172756506781828467`), Shepherd et al. 2006 (`EPSL 244`), Diez et al. 2018 (`10.1002/2017GL076601`), Ma et al. 2022 (`Remote Sensing 14:898`).
+
+---
+
+## Cross-Field Methods Considered
+
+| Borrowed from | Method | Question it helps with | Catch |
+| --- | --- | --- | --- |
+| Satellite calibration | Stable reference targets (surface or internal layers) | Is it a gain difference? | Surface may saturate; layers may not be stable |
+| Planetary radar | Split echoes into coherent and scattered parts | Smooth or rough bed? | Needs checked amplitude statistics |
+| Planetary radar | Thin-layer interference | Could layering brighten the bed? | Seasons differ in more than bandwidth |
+| Geostatistics | Placebos restricted to one geological setting | Is the null fair? | Fewer placebos |
+| Seismology | Reflection polarity | Water or rock? | Likely no usable phase or seismic data here |
