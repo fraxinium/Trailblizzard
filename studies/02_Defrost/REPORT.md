@@ -6,7 +6,7 @@
 **Exploratory Radargram Criteria:** [RADARGRAM_CRITERIA.md](RADARGRAM_CRITERIA.md) (`6c62e2b`, pre-run note `3837abb`)  
 **Date:** `2027-01-02`
 
-> **Bottom line (method and limits):** No target is `still bright` under the preregistered rules, and **`FAKE_017` (with no published lake in the checked inventories) produces same-flight bed-echo brightness as large as or larger than `Rec1-2`**. Same-flight brightness alone therefore does **not** identify a subglacial lake. This study does **not** test for or claim subglacial water, and it does **not** select `Slessorium` (the matched injection test and Slessor coverage screen have not been run yet).
+> **Bottom line (method and limits):** No target is `still bright` under the preregistered rules, and **`FAKE_017` (with no published lake in the checked inventories) produces same-flight bed-echo brightness as large as or larger than `Rec1-2`**. Same-flight brightness alone therefore does **not** identify a subglacial lake. This study does **not** test for or claim subglacial water, and it does **not** select a next target study yet (the matched injection test and coverage screen have not been run yet).
 
 ---
 
@@ -143,7 +143,7 @@ Removing steep-bed (`≥ 50 m`) windows does **not** eliminate `FAKE_017`'s brig
 
 - **No subglacial water claim:** Neither same-flight brightness nor passing the roll/noise/terrain flags distinguishes subglacial water from smooth rock or saturated sediment.
 - **Unchecked in `05_`:** `2011` aircraft roll (absent from L1B radargrams); 2D radargram echo images (only along-track profiles were plotted); off-nadir side echoes; gradual or between-flight gain drift.
-- **Not yet done (required before selecting `Slessorium`):**
+- **Not yet done (required before selecting a follow-up study):**
   1. Matched **injection test** on `Rec1-2` (minimum detectable signal).
   2. **Slessor coverage screen** (`≥ 30` within-season crossovers in a `50 km` box, `≥ 19` qualifying placebos).
 - **Local-only artifacts:** Raw A2/A3/05 CSVs and `defrost_all_traces.parquet` remain on Google Drive (`MyDrive/trailblizzard/outputs/02_defrost/`).

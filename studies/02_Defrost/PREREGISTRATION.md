@@ -73,7 +73,7 @@ Before measuring brightness at any new region:
 - **`≥ 30`** within-season crossovers in a `50 km` box
 - **`≥ 19`** qualifying placebos
 
-Pass (Slessor Glacier lake) → **`Slessorium`**. Fail → **`[PLACEHOLDER]`** or methods/limits paper.
+Pass → proceed to a new preregistered follow-up study. Fail → publish a methods-and-limits paper (or select a better-covered region).
 
 ---
 

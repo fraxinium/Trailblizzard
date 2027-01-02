@@ -11,7 +11,7 @@
 1. Find out what makes `FAKE_017` bright, or show that we cannot tell.
 2. Stress-test the pipeline: what drives the biggest bright and dim placebo outliers (`FAKE_017`, `FAKE_011`, `FAKE_013`, `FAKE_024`)? Because these are picked after the fact, this gives **no** false-alarm rate.
 3. Check whether the `Rec1-2` result depends on one flight or one direction/side.
-4. Decide the next route: **Slessorium** (Slessor Glacier coverage screen) or **`[PLACEHOLDER]`**.
+4. Decide the next route (after a coverage screen and matched injection test).
 
 ---
 
@@ -66,8 +66,8 @@
 
 Before measuring any brightness, screen candidate lakes for coverage: **`≥ 30` within-season crossovers** (50 km box) and **`≥ 19` qualifying placebos**.
 
-- **Slessorium:** a Slessor lake passes the screen and its basin and data are confirmed (starting targets: `Slessor1/2/3` & Wilson 2025 lakes radar audit, Rippin et al. 2006 `STN` dropout audit, ICESat-2 height record for `Slessor2`/`Slessor3`).
-- **`[PLACEHOLDER]`:** a better-covered target elsewhere, or a methods paper, if Slessor fails the screen.
+- **Next follow-up study:** if a new candidate lake passes the coverage screen and its basin and data are confirmed (for example, Slessor Glacier targets such as `Slessor1/2/3` and Wilson 2025 lakes, Rippin et al. 2006 `STN` dropout audit, ICESat-2 height record for `Slessor2`/`Slessor3`).
+- **Fallback:** a better-covered target elsewhere, or a methods-and-limits paper, if the candidate region fails the screen.
 
 If nothing passes, publish the `Rec1-2` sensitivity study and state what data would be needed.
 
@@ -84,10 +84,10 @@ Search by coordinates (`FAKE_017` is an internal label and will not appear in pa
 
 ## Cross-Field Methods Considered
 
-| Borrowed from | Method | Question it helps with | Catch |
-| --- | --- | --- | --- |
-| Satellite calibration | Stable reference targets (surface or internal layers) | Is it a gain difference? | Surface may saturate; layers may not be stable |
-| Planetary radar | Split echoes into coherent and scattered parts | Smooth or rough bed? | Needs checked amplitude statistics |
-| Planetary radar | Thin-layer interference | Could layering brighten the bed? | Seasons differ in more than bandwidth |
-| Geostatistics | Placebos restricted to one geological setting | Is the null fair? | Fewer placebos |
-| Seismology | Reflection polarity | Water or rock? | Likely no usable phase or seismic data here |
+| Borrowed from | Method | Question it helps with | Catch | Status in `02_Defrost` |
+| --- | --- | --- | --- | --- |
+| Satellite calibration | Stable reference targets (surface or internal layers) | Is it a gain difference? | Surface may saturate; layers may not be stable | **Not run (deferred)** — `02_Defrost` checked `noise_db`/`surf_noise_db` steps and 2018 `Roll` instead |
+| Planetary radar | Split echoes into coherent and scattered parts | Smooth or rough bed? | Needs checked amplitude statistics | **Not run (deferred)** — outside `02_Defrost`'s preregistered scope; requires amplitude-distribution checks |
+| Planetary radar | Thin-layer interference | Could layering brighten the bed? | Seasons differ in more than bandwidth | **Not run (deferred)** — confounded across seasons (bandwidth & system differences) |
+| Geostatistics | Placebos restricted to one geological setting | Is the null fair? | Fewer placebos | **Not run (deferred)** — `02_Defrost` reused the 4 `01_Trailblizz` extreme placebos directly |
+| Seismology | Reflection polarity | Water or rock? | Likely no usable phase or seismic data here | **Not run (deferred)** — requires phase-preserving or seismic data not loaded here |
