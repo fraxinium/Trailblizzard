@@ -39,7 +39,6 @@ Trailblizzard/
       RADARGRAM_CRITERIA.md
       Auxiliary-Notebook.md
       PLAN.md
-      FIX_IT.md
       config/
       notebooks/             # 01..05
       results/               # grid maps, RG_*.png profiles, Rule 2 checks
