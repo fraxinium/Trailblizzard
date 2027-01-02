@@ -2,8 +2,8 @@
 
 Open verification items moved from `01_Trailblizz` or queued for **Defrost**:
 
-- [ ] **`FAKE_017` GIS overlap check:** Overlay the shifted `FAKE_017` polygon (`dx = −75 km, dy = +100 km` from `Rec1-2`, `EPSG:3031`; centroid **`−528,729.2, 944,317.6 m`**, WGS84 **`−80.06321°, −29.24473°`**, bounds **`x=[−554,132.7, −499,249.0], y=[932,141.2, 958,681.5]`**) against published lake outlines:
-  - **Wilson et al. (2025)** (`10.5281/zenodo.16330564`)
-  - **Livingstone et al. (2022)** (`10.15131/shef.data.18094037.v1`)
-  - **Feng et al. (2026)** `RecN1–14` (`10.5281/zenodo.18354195`)
-  - Record exact overlap area, bright-trace share (`≥ 3.0 dB` above controls), all-matched-inside-trace share, and nearest lake distance (per [PREREGISTRATION.md](PREREGISTRATION.md) Rule 2).
+- [x] **`FAKE_017` GIS overlap check (completed `2027-01-02`):** Overlaid the shifted target polygons against published inventories (see [REPORT.md](REPORT.md) §2 and [results/02_recn11_14_rule2_check.md](results/02_recn11_14_rule2_check.md)):
+  - **Wilson et al. (2025)** (`10.5281/zenodo.16330564`): `156/156` outlines checked (`121` new + `35` existing) — `0` overlaps.
+  - **Livingstone et al. (2022)** (`10.15131/shef.data.18094037.v1`): `773` points only (no polygons) — `not testable` under Rule 2.
+  - **Feng et al. (2026)** `RecN1–14` (`10.5281/zenodo.18354195`): `RecN1–10` checked in `04_stage2_defrost_tests_a3.ipynb` (`0` overlaps); `RecN11–14` checked directly from Zenodo `18354195` (`687.8–1,064.2 km` edge distance).
+  - **Result:** No trigger from the Wilson 2025 and Feng 2026 outlines; Livingstone 2022 `not testable` (points only). Excluding `Rec1-2`'s own Feng outline is documented as a judgement call.

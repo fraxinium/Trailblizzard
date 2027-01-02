@@ -11,7 +11,7 @@ Each investigation lives in its own isolated subfolder under **`studies/`** whil
 | Study | Code Name | Region / Target | Status | Entry Doc |
 |---|---|---|---|---|
 | **`01_Trailblizz`** | **Trailblizz** | Recovery Glacier — subglacial lake `Rec1-2` | **Official Frozen (`v1.1-Trailblizz`)** — uncalibrated candidate (`+3.68` to `+6.02 dB`; `2018` `null`); G2 (within-season) & placebo `not testable`; no water claim | [REPORT.md](studies/01_Trailblizz/REPORT.md) |
-| **`02_Defrost`** | **Defrost** | `FAKE_017` check & pipeline stress test | **Preregistered** (`2027-01-01`, frozen) | [PREREGISTRATION.md](studies/02_Defrost/PREREGISTRATION.md) |
+| **`02_Defrost`** | **Defrost** | `FAKE_017` check & pipeline stress test | **Completed (`2027-01-02`, exploratory)** — `FAKE_017` as bright as `Rec1-2` with no published lake in checked outlines; `Rec1-2`/`FAKE_017`/`FAKE_011`/`FAKE_013` `inconclusive`, `FAKE_024` `collapsed`; no water claim | [REPORT.md](studies/02_Defrost/REPORT.md) |
 
 ---
 
@@ -33,13 +33,16 @@ Trailblizzard/
       config/
       notebooks/             # 00..15
       results/
-    02_Defrost/              # Study #2: Defrost (preregistered 2027-01-01)
+    02_Defrost/              # Study #2: Defrost (completed 2027-01-02, exploratory)
+      REPORT.md
       PREREGISTRATION.md
+      RADARGRAM_CRITERIA.md
+      Auxiliary-Notebook.md
       PLAN.md
       FIX_IT.md
       config/
-      notebooks/
-      results/
+      notebooks/             # 01..05
+      results/               # grid maps, RG_*.png profiles, Rule 2 checks
 ```
 
 *(Raw radar/altimetry data and credentials live in Google Drive / local gitignored paths and are never committed to GitHub.)*

@@ -1,7 +1,7 @@
 # Defrost: `FAKE_017` Check and Pipeline Stress Test
 
 **Study:** `02_Defrost` (Trailblizzard follow-up) · **Baseline:** `01_Trailblizz` (`v1.1-Trailblizz`, official frozen)  
-**Status:** **Preregistered (`2027-01-01`)** — rules frozen in [PREREGISTRATION.md](PREREGISTRATION.md) before opening any new results.  
+**Status:** **Completed (`2027-01-02`, exploratory)** — final findings in [REPORT.md](REPORT.md); rules frozen beforehand in [PREREGISTRATION.md](PREREGISTRATION.md).  
 **Nature:** Exploratory (target chosen after seeing `01_Trailblizz` placebo extremes). Does **not** try to prove subglacial water.
 
 ---
@@ -38,11 +38,11 @@
 1. **Baseline frozen** — Complete (`v1.1-Trailblizz`, `9a9209f`; official metadata updated).
 2. **Locate `FAKE_017`** — Complete (`EPSG:3031` centroid `−528,729.2, 944,317.6 m`; WGS84 `−80.06321°, −29.24473°`; bounds `x=[−554,132.7, −499,249.0]`, `y=[932,141.2, 958,681.5]`).
 3. **Freeze the rules** — Complete ([PREREGISTRATION.md](PREREGISTRATION.md): `M = 3.0 dB` + `2.0 dB` sensitivity, dual `25%` + enrichment overlap rule, `±45°` along-/across-flow sectors, `100`-trace / `5`-block floors per sector).
-4. **Map check** (see [FIX_IT.md](FIX_IT.md)). Published lake outlines (Wilson 2025, Livingstone 2022, Feng 2026 `RecN1–14`), drainage basin, rock/geology, ice speed, bed elevation & error.
-5. **Coverage check.** Which seasons/flights cross each target (`Rec1-2`, `FAKE_017`, `FAKE_011`, `FAKE_013`, `FAKE_024`), and how many traces and 2 km blocks fall on each side.
-6. **Data tests** on all 5 targets: same-flight contrast, direction sectors (along vs across flow), dropout/censoring, then radargrams for roll, gain jumps, and terrain. Plus **exploratory `10 km` square grid map** (`+ 20 km` margin, fixed `EPSG:3031` `10 km` origin; see `PREREGISTRATION.md` Amendment A1 — never used for the verdict).
-7. **Write the outcome**, including empty and failed tests, and pick a route (**Slessorium** or **`[PLACEHOLDER]`**).
-8. **Separate add-on:** matched injection test on `Rec1-2` for smallest detectable difference (does not alter frozen rules).
+4. **Map check** — Complete ([results/01_stage1_map_check.md](results/01_stage1_map_check.md), [results/02_recn11_14_rule2_check.md](results/02_recn11_14_rule2_check.md); Wilson 2025 `156/156` & Feng 2026 `RecN1–14` checked with `0` triggers; Livingstone 2022 `not testable`, points only; NSIDC-0484 v2 velocities verified).
+5. **Coverage check** — Complete (`notebooks/01_stage1_coverage_audit.ipynb`; DC-8 flights across all 5 targets).
+6. **Data tests** — Complete (`03_stage2_defrost_tests.ipynb` A2 primary, `04_stage2_defrost_tests_a3.ipynb` A3 secondary, `05_radargram_inspection.ipynb` exploratory roll/noise/terrain checks under [RADARGRAM_CRITERIA.md](RADARGRAM_CRITERIA.md)).
+7. **Write the outcome** — Complete ([REPORT.md](REPORT.md); framed as method-and-limits — route decision deferred until Step 8 and Slessor coverage screen).
+8. **Separate add-on (open):** matched injection test on `Rec1-2` for smallest detectable difference, followed by the Slessor coverage screen.
 
 *Time box for Steps 4–6:* ~1 working day. Extend only by recording why.
 
