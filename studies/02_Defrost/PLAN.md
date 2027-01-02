@@ -40,7 +40,7 @@
 3. **Freeze the rules** — Complete ([PREREGISTRATION.md](PREREGISTRATION.md): `M = 3.0 dB` + `2.0 dB` sensitivity, dual `25%` + enrichment overlap rule, `±45°` along-/across-flow sectors, `100`-trace / `5`-block floors per sector).
 4. **Map check** (see [FIX_IT.md](FIX_IT.md)). Published lake outlines (Wilson 2025, Livingstone 2022, Feng 2026 `RecN1–14`), drainage basin, rock/geology, ice speed, bed elevation & error.
 5. **Coverage check.** Which seasons/flights cross each target (`Rec1-2`, `FAKE_017`, `FAKE_011`, `FAKE_013`, `FAKE_024`), and how many traces and 2 km blocks fall on each side.
-6. **Data tests** on all 5 targets: same-flight contrast, direction sectors (along vs across flow), dropout/censoring, then radargrams for roll, gain jumps, and terrain.
+6. **Data tests** on all 5 targets: same-flight contrast, direction sectors (along vs across flow), dropout/censoring, then radargrams for roll, gain jumps, and terrain. Plus **exploratory `10 km` square grid map** (`+ 20 km` margin, fixed `EPSG:3031` `10 km` origin; see `PREREGISTRATION.md` Amendment A1 — never used for the verdict).
 7. **Write the outcome**, including empty and failed tests, and pick a route (**Slessorium** or **`[PLACEHOLDER]`**).
 8. **Separate add-on:** matched injection test on `Rec1-2` for smallest detectable difference (does not alter frozen rules).
 
@@ -78,7 +78,7 @@ If nothing passes, publish the `Rec1-2` sensitivity study and state what data wo
 Search by coordinates (`FAKE_017` is an internal label and will not appear in papers). Check existing verified entries in [CITATIONS.md](../../CITATIONS.md) first.
 
 - **Already verified in `CITATIONS.md`:** Wilson et al. 2025 (`10.1038/s41467-025-63773-9`), Livingstone et al. 2022 (`10.1038/s43017-021-00246-9`), Siegfried & Fricker 2018 (`10.1017/aog.2017.36`), Feng et al. 2026 (`10.5194/tc-20-2417-2026`), Fricker et al. 2014 (`10.3189/2014JoG14J063`), Humbert et al. 2018 (`10.1029/2017JF004591`), Hills et al. 2024 (`10.1029/2024GL109248`), Lindzey et al. 2020 (`10.5194/tc-14-2217-2020`).
-- **To open & verify before citing:** Diez et al. 2019 (patchy water), Li, Lu & Siegert 2020 (`10.3389/feart.2020.00294`), Rippin et al. 2006 (`10.3189/172756506781828467`), Shepherd et al. 2006 (`EPSL 244`), Diez et al. 2018 (`10.1002/2017GL076601`), Ma et al. 2022 (`Remote Sensing 14:898`).
+- **Verified in `02_Defrost` desk check (`2027-01-01`, see [results/01_stage1_map_check.md](results/01_stage1_map_check.md)):** Diez et al. 2018 (`10.1002/2017GL076601`), Diez et al. 2019 (`10.1029/2018JF004799`), Li, Lu & Siegert 2020 (`10.3389/feart.2020.00294`), Rippin et al. 2006 (`10.3189/172756506781828467`), Shepherd, Bamber & Ferraccioli 2006 (`10.1016/j.epsl.2006.01.068`), Fan et al. 2022 (`10.3390/rs14040898`, *corrected from "Ma et al. 2022"* — Ma is 4th author). *(Full text still to open before resting any specific numeric claim on them.)*
 
 ---
 

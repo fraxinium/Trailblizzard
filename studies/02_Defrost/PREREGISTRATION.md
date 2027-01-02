@@ -14,9 +14,9 @@ Outline source: `lake outlines__Rec1-2.csv` (`51`-vertex closed headerless `x,y`
 | --- | --- | ---: | --- | --- | --- | --- |
 | **`Rec1-2`** | `(0, 0)` | `574.30` | `−453,729.2, 844,317.6` | `−81.19487°, −28.25321°` | `x=[−479,132.7, −424,249.0]`, `y=[832,141.2, 858,681.5]` | Reference target (`+3.68` to `+6.02 dB`; `2018` `null`) |
 | **`FAKE_017`** | `(−75 km, +100 km)` | `574.30` | `−528,729.2, 944,317.6` | `−80.06321°, −29.24473°` | `x=[−554,132.7, −499,249.0]`, `y=[932,141.2, 958,681.5]` | Bright in `2011` (`+5.64 dB`) and `2018` (`+7.52 dB`) |
-| **`FAKE_011`** | *(from `15_placebo_fake_lakes` grid)* | `574.30` | *confirm from grid* | *confirm from grid* | *confirm from grid* | Dim extreme (`−6.83 dB`, `2012`) |
-| **`FAKE_024`** | *(from `15_placebo_fake_lakes` grid)* | `574.30` | *confirm from grid* | *confirm from grid* | *confirm from grid* | Dim extreme (`−6.13 dB`, `2011`) |
-| **`FAKE_013`** | *(from `15_placebo_fake_lakes` grid)* | `574.30` | *confirm from grid* | *confirm from grid* | *confirm from grid* | Bright extreme (`+5.63 dB`, `2011`) |
+| **`FAKE_011`** | `(−75 km, −75 km)` | `574.30` | `−528,729.2, 769,317.6` | `−81.42388°, −34.49959°` | `x=[−554,132.7, −499,249.0]`, `y=[757,141.2, 783,681.5]` | Dim extreme (`−6.83 dB`, `2012`) |
+| **`FAKE_024`** | `(−50 km, +100 km)` | `574.30` | `−503,729.2, 944,317.6` | `−80.17279°, −28.07689°` | `x=[−529,132.7, −474,249.0]`, `y=[932,141.2, 958,681.5]` | Dim extreme (`−6.13 dB`, `2011`) |
+| **`FAKE_013`** | `(−75 km, 0 km)` | `574.30` | `−528,729.2, 844,317.6` | `−80.84997°, −32.05565°` | `x=[−554,132.7, −499,249.0]`, `y=[832,141.2, 858,681.5]` | Bright extreme (`+5.63 dB`, `2011`) |
 
 *(WGS84 lat/lon computed directly via the analytical inverse polar stereographic projection for `EPSG:3031`: `a = 6378137.0 m`, `f = 1/298.257223563`, `φ_ts = −71°`, `λ_0 = 0°`.)*
 
@@ -80,3 +80,12 @@ Pass (Slessor Glacier lake) → **`Slessorium`**. Fail → **`[PLACEHOLDER]`** o
 ## 5. Amendment Log
 
 - **`2027-01-01` (Frozen):** Initial preregistration locked with `M = 3.0 dB` (`2.0 dB` non-binding sensitivity), dual `25%` + enrichment overlap rule, `±45°` along-/across-flow sectors, and exact `Rec1-2` / `FAKE_017` coordinates from `lake outlines__Rec1-2.csv`.
+- **`2027-01-01` (Amendment A1 — Exploratory Grid Map):** Polygon remains the **sole** basis for the verdict. An exploratory **`10 km × 10 km` square grid** over each target outline **`+ 20 km` margin** (size and origin fixed in `EPSG:3031` before looking, aligned to `10 km` multiples) is added strictly as a diagnostic map to see whether brightness is concentrated or spread out, catch edge features, and overlay with ice speed, bed height, and flight lines. Every square displays its trace count; thin squares (`< 100` matched traces or `< 5` `2 km` blocks) are labeled **`not testable`** and left uncolored. Each square is compared against thickness- and noise-matched background; `2011` and `2018` remain separate. Any bright patch is a **lead for new data**, never a second target tested on the same traces.
+- **`2027-01-02` (Amendment A2 — Pre-Run Rule Tightening, before any brightness is read):**
+  1. Velocity is `unreliable` if missing (`NaN`), `speed = 0`, or `σ_θ > 22.5°` (independent-error approximation). This limit was proposed before the velocities were read and logged afterwards. All five targets pass (`reliable`; no compass fallback triggered).
+  2. A flight or sector is `testable` if it meets `≥ 100` matched traces **and** `≥ 5` `2 km` blocks on each side.
+  3. Seasons are never pooled.
+  4. **`collapsed` (Rule 3):** `2011` and `2018` **each** have at least one testable flight, **and** every testable flight in both seasons has its 95% CI entirely below `M = 3.0 dB`.
+  5. **`setup or setting` (Rule 4):** Within one season, among at least `2` testable flights (or sectors), **exactly one** has its 95% CI lower bound `> 0 dB`, **and** the 95% CI of its difference from **each** of the other testable flights (or sectors) is strictly above `0 dB`. Flights and sectors are compared separately.
+  6. **`still bright` (Rule 5):** `2011` and `2018` **each** have at least one testable flight, **all** with 95% CI lower bound `> 0 dB`. The **same** opposite sector pair (`along_down`/`along_up` or `across_right`/`across_left`) is testable and has 95% CI lower bound `> 0 dB` in **both** seasons.
+  7. A small positive CI, such as `[+0.5, +2.5]` dB, is still labeled `collapsed` under `M = 3.0 dB`.
