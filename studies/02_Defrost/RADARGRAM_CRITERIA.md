@@ -57,3 +57,15 @@
 - **`02_Defrost` radargrams viewed prior to this commit:** **None.** (`studies/02_Defrost/results/DF_03_FAKE_017.png` and `DF_03_Rec1-2.png` are `10 km × 10 km` diagnostic grid maps, not radargrams.)
 - **`01_Trailblizz` (Study #1) radargrams in the repo:** Six images exist at `studies/01_Trailblizz/results/rad1.png`–`rad6.png`, and `studies/01_Trailblizz/Auxiliary-Notebook.md` notes a visual check of `2014`/`2018` radargrams over `Rec1-2` (bed step/gap inside `Rec1-2`). Those were part of frozen baseline `v1.1-Trailblizz` (`9a9209f`).
 - **Unchecked:** Whether loaded `xopr` DC-8 radar frames contain a `roll` variable (to be checked with `print(list(ds.variables))` on one loaded frame before running the roll check).
+
+---
+
+## Dated Implementation Note (2027-01-02, pre-run — no `02_Defrost` radargrams viewed yet)
+
+- **`Roll` variable check:** Tested on one frame per year near `FAKE_017`:
+  - `2011_Antarctica_DC8` (`Data_20111021_02_011`): no `Roll` variable (`['Time', 'GPS_time', 'Latitude', 'Longitude', 'Elevation', 'Surface', 'Data']`). Frames without `Roll` are marked `not checked`.
+  - `2018_Antarctica_DC8` (`Data_20181010_02_001`): contains `Roll` and `Pitch`. Units are inspected per frame in `05_radargram_inspection.ipynb` (if no unit label is present, the fixed notebook assumes radians and prints summary stats to verify visually).
+- **`Rec1-2` `20111029`:** Listed above, though Stage 2 found no inside traces for `Rec1-2` on that flight; expected empty / `not testable`.
+- **Noise-step trace-flag window:** `±0.5 km` around a detected noise step (for share diagnostics and removal checks) is an implementation choice in `05_radargram_inspection.ipynb` rather than a rule specified in Section 3.
+- **Radargram echo images:** `05_radargram_inspection.ipynb` plots along-track echo power, noise, thickness, and roll profiles; 2D radargram echo images are not yet drawn and require an additional plotting cell if needed.
+- **Pre-run notebook fixes:** Before running `05_radargram_inspection.ipynb` on real data, fixed bugs caught in review (`frame_id` column name, `poly.buffer(10 km)` instead of envelope rectangle, filtering to each target's own frames, roll unit handling, separate segment plot axes, noise-step removal check, actual terrain gap distance, Stage 2 RNG seeds, A3 reproduction check).
